@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cohort OS — Programme workspace</title>
+<meta name="description" content="Cohort OS helps accelerator teams run selection, jury scoring, mentor matching and cohort follow-ups in one place. Demo with fictional data.">
+<meta property="og:title" content="Cohort OS — Programme workspace">
+<meta property="og:description" content="Run selection, jury scoring, mentoring and follow-ups in one place.">
+<style>
+:root{--bg:#0b0c0b;--card:#1a1c1a;--card2:#242724;--line:#313531;--ink:#f6f7f3;--mute:#9aa097;--lime:#bdfb6a;--orange:#ff9d2e;--white:#f6f7f3;--red:#ff6b5b;--link:#bdfb6a;color-scheme:dark}
+:root[data-theme=light]{--bg:#fff;--card:#f3f4f0;--card2:#e7e9e2;--line:#d8dbd2;--ink:#131512;--mute:#5d6359;--lime:#b4f25a;--orange:#ff9d2e;--white:#c5b8ff;--red:#ff7a6b;--link:#3d6b00;color-scheme:light}
+.card .ghost,.modal .ghost{background:var(--card2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.wrap{max-width:1320px;margin:auto;padding:22px 26px 60px}
+header{display:flex;align-items:center;gap:16px}
+.logo{width:48px;height:48px;border-radius:50%;background:var(--lime);color:#111;display:grid;place-items:center;font:700 20px Inter,ui-sans-serif,system-ui,sans-serif;flex:none}
+nav{display:flex;gap:7px;overflow-x:auto;flex:1;scrollbar-width:none;padding:3px}
+nav button{background:var(--card);border-radius:40px;padding:12px 17px;font-weight:600;font-size:13px;white-space:nowrap;color:var(--ink)}
+nav button:hover{background:var(--card2)}
+nav button.on{background:var(--ink);color:var(--bg)}
+.ghost{background:var(--card);border-radius:40px;padding:11px 17px;font-weight:600;font-size:13px;white-space:nowrap}
+.ghost:hover{background:var(--card2)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:34px 0 22px}
+h1{font:800 clamp(34px,4vw,48px)/1.08 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.045em}
+.sub{color:var(--mute);margin-top:6px}
+h2{font:700 17px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em}
+.btn{background:var(--lime);color:#111;border-radius:40px;padding:11px 19px;font-weight:700;font-size:13px}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.4;cursor:default}
+.btn.dim{background:var(--card2);color:var(--ink)}
+.btn.sm{padding:6px 13px;font-size:12px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr);margin-bottom:16px}
+.card{background:var(--card);border-radius:26px;padding:24px;grid-column:span 12;min-width:0}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.num{font:750 52px/1 Inter,ui-sans-serif,system-ui,sans-serif;margin:8px 0 2px}
+.mute,small{color:var(--mute);font-size:12px}
+.tag{display:inline-block;border-radius:30px;padding:3px 11px;font-size:11px;font-weight:700;background:var(--card2);white-space:nowrap}
+.tag.lime{background:var(--lime);color:#111}.tag.orange{background:var(--orange);color:#111}.tag.white{background:var(--white);color:#111}.tag.red{background:var(--red);color:#111}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row b{display:block}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px}
+.funnel{display:flex;gap:10px;height:230px;align-items:stretch}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;cursor:pointer}
+.track{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat}
+.cap{width:min(52px,90%);min-height:44px;border-radius:40px;display:grid;place-items:center;color:#111;font-weight:800;transition:height .6s}
+.col small{text-align:center;font-size:11px;line-height:1.3}
+.dots{display:flex;gap:5px;align-items:flex-end;height:54px;margin-top:12px}
+.dots span{display:flex;flex-direction:column-reverse;gap:4px;flex:1;align-items:center}
+.dots i{width:8px;height:8px;border-radius:50%}
+.tl{position:relative}
+.tlrow{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin-bottom:10px}
+.lane{background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%);height:40px}
+.pillbar{height:40px;border-radius:40px;color:#111;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 5px;font-weight:800;min-width:74px;transition:width .6s}
+.av{width:30px;height:30px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:10px}
+.axis{display:flex;justify-content:space-between;margin-left:122px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:12px}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+input,select,textarea{background:var(--card2);border:1px solid transparent;border-radius:14px;padding:10px 14px;max-width:100%}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{font-size:11px;color:var(--mute);text-transform:uppercase;padding:0 12px 12px;font-weight:700}
+td{padding:14px 12px;border-top:1px solid var(--line);vertical-align:middle}
+tbody tr:hover{background:var(--card2)}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden;min-width:90px}.meter i{display:block;height:100%;background:var(--lime);border-radius:9px}
+.back{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:16px;z-index:9}
+.back.show{display:grid}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;width:min(560px,100%);max-height:90vh;overflow:auto}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:12px;color:var(--mute);display:grid;gap:5px}label input,label select,label textarea{color:var(--ink);width:100%}
+.full{grid-column:1/-1}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--white);color:#111;padding:11px 20px;border-radius:40px;font-weight:700;display:none;z-index:10;max-width:90vw}
+.empty{color:var(--mute);padding:24px;text-align:center}
+.foot{color:var(--mute);font-size:12px;margin-top:22px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.printonly{display:none}
+@media(max-width:1000px){.s3{grid-column:span 6}.s4,.s5,.s6,.s7,.s8{grid-column:span 12}}
+@media(max-width:640px){.wrap{padding:14px 12px 40px}header{flex-wrap:wrap}header nav{order:3;flex-basis:100%}#theme{margin-left:auto}.card{padding:17px;border-radius:22px}.num{font-size:44px}form{grid-template-columns:1fr}.tlrow{grid-template-columns:78px 1fr;font-size:12px}.axis{margin-left:90px}.funnel{gap:4px}.col small{font-size:9px}}
+@media print{:root,:root[data-theme]{--bg:#fff;--card:#fff;--card2:#eee;--line:#ccc;--ink:#111;--mute:#555}header,.tools,.btn,.foot,.noprint{display:none!important}.printonly{display:block}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid;border:1px solid #ccc}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">C/</div><nav id="nav" aria-label="Sections"></nav><button class="ghost" data-act="theme" id="theme"></button><button class="ghost" data-act="reset">Reset demo</button><button class="ghost" data-act="restore">Restore demo</button></header>
+<main id="main"></main>
+<div class="foot"><span>Demo workspace with fictional data. Your changes stay in this browser only.</span><span>Cohort OS</span></div>
+</div>
+<div class="back" id="back"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="top"><h2 id="mt"></h2><button class="ghost" data-act="close" aria-label="Close">✕</button></div><div id="mb"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const KEY='cohortos.v3',STAGES=['Screening','Semi-final','Final','Selected','Not selected'],RUBRIC=['Problem & market','Business model','Innovation','Team & execution'],TS=['Open','In progress','Scheduled','Completed'],STALE=14;
+const PAGES={overview:'Overview',applications:'Applications',jury:'Jury',cohort:'Cohort',mentors:'Mentors',tasks:'Tasks & events',documents:'Documents',reports:'Reports'};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const fmt=s=>new Date(s+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const ago=s=>Math.round((new Date(day(0))-new Date(s))/864e5);
+function emptyDB(){return {apps:[],scores:[],mentors:[],startups:[],tasks:[],docs:[]}}
+function seed(){
+ const A=[['Consumer wellness','Selected'],['AgriTech','Selected'],['ClimateTech','Selected'],['HealthTech','Screening'],['FinTech','Selected'],['Circular economy','Semi-final'],['EdTech','Selected'],['FoodTech','Not selected'],['Clean energy','Screening'],['Logistics','Selected'],['HealthTech','Semi-final'],['AgriTech','Final']];
+ const notes=['Clear problem statement; validate the market.','Strong founder-market understanding.','Promising pilot results.','Clarify the customer segment.','Strong execution and early traction.','Good sustainability proposition.','Strong team; review revenue model.','Outside current programme fit.','Early concept; validate demand.','Demonstrated customer adoption.','Needs regulatory pathway clarity.','Customer discovery underway.'];
+ const apps=A.map((a,i)=>({id:i+1,name:'Venture '+String(i+1).padStart(3,'0'),sector:a[0],stage:a[1],founder:'Founder '+String(i+1).padStart(2,'0'),email:`founder${i+1}@example.com`,notes:notes[i]}));
+ const S=(app,juror,round,c,feedback)=>({app,juror,round,c,total:c.reduce((a,b)=>a+b),feedback});
+ const scores=[S(5,'Juror A','Final',[22,20,18,23],'Strong execution and clear early traction.'),S(5,'Juror B','Final',[21,19,20,22],'Impressive founder discipline.'),S(10,'Juror A','Final',[23,20,17,22],'Demonstrated customer adoption.'),S(10,'Juror C','Final',[20,21,18,23],'Solid logistics pipeline.'),S(3,'Juror B','Semi-final',[19,17,20,18],'Refine unit economics.'),S(7,'Juror C','Semi-final',[18,15,19,22],'Strong team; revenue model needs review.'),S(2,'Juror A','Semi-final',[20,18,17,21],'Good field insight.'),S(1,'Juror B','Semi-final',[18,16,17,19],'Validate willingness to pay.'),S(12,'Juror C','Semi-final',[19,18,19,20],'Test with more farms.')];
+ const M=(id,name,expertise,sectors,needs,stage,slots)=>({id,name,expertise,sectors,needs,stage,slots});
+ const mentors=[M(1,'Advisor 01','HealthTech, Consumer','HealthTech, Consumer wellness','GTM, Fundraising','Early, Growth',2),M(2,'Advisor 02','AgriTech, Supply chain','AgriTech, FoodTech','Operations, Partnerships','Idea, Early',3),M(3,'Advisor 03','FinTech, SaaS','FinTech, SaaS','Product, Fundraising','Early, Growth',1),M(4,'Advisor 04','ClimateTech, Energy','ClimateTech, Clean energy','Pilot design, Partnerships','Idea, Early, Growth',2),M(5,'Advisor 05','EdTech, People','EdTech, Consumer','GTM, Team building','Early, Growth',2),M(6,'Advisor 06','Marketing, Sales','Consumer, SaaS, Logistics','GTM, Sales','Idea, Early, Growth',2)];
+ const U=(app,stage,need,mentor,milestones,u)=>({app,stage,need,mentor,milestones,updated:day(-u)});
+ const startups=[U(5,'Early','Fundraising, Product',3,3,2),U(10,'Growth','GTM, Partnerships',6,4,4),U(3,'Early','Pilot design, Partnerships',4,2,19),U(2,'Idea','Operations, Partnerships',2,2,6),U(7,'Early','GTM, Team building',null,3,3),U(1,'Idea','GTM, Fundraising',1,1,23)];
+ const T=(id,title,type,owner,d,status)=>({id,title,type,owner,due:day(d),status});
+ const tasks=[T(1,'Review semi-final scorecards','Task','Programme team',-2,'In progress'),T(2,'Check in with Venture 001 founder','Task','Team member',0,'Open'),T(3,'Mentor office hours','Event','Programme team',3,'Scheduled'),T(4,'Final jury briefing','Event','Team member',6,'Scheduled'),T(5,'Publish selection results','Task','Team member',-6,'Completed')];
+ const docs=[{id:1,name:'Programme guide',category:'Programme',owner:'Programme team',url:''},{id:2,name:'Evaluation sheet',category:'Selection',owner:'Programme team',url:''},{id:3,name:'Progress update template',category:'Cohort',owner:'Programme team',url:''}];
+ return {apps,scores,mentors,startups,tasks,docs};
+}
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){db=null}
+if(!db||!['apps','scores','mentors','startups','tasks','docs'].every(k=>Array.isArray(db[k])))db=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+let page='overview',F={q:'',stage:'',sector:'',type:'',match:null,report:'summary'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=id=>db.apps.find(a=>a.id==id),mentor=id=>db.mentors.find(m=>m.id==id),startup=id=>db.startups.find(s=>s.app==id);
+const load=id=>db.startups.filter(s=>s.mentor==id).length;
+const scoresOf=id=>db.scores.filter(s=>s.app==id);
+const avg=l=>l.length?Math.round(l.reduce((n,s)=>n+s.total,0)/l.length):null;
+const tone={Screening:'',' ':'', 'Semi-final':'white',Final:'orange',Selected:'lime','Not selected':'red'};
+const tag=(t,c=tone[t]||'')=>`<span class="tag ${c}">${esc(t)}</span>`;
+const opts=(l,v)=>l.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+const nid=()=>Date.now()+Math.floor(Math.random()*1000);
+const health=s=>ago(s.updated)>=STALE?['At risk','var(--orange)','orange']:!s.mentor?['Needs mentor','var(--white)','white']:['On track','var(--lime)','lime'];
+const byDue=()=>db.tasks.filter(t=>t.status!=='Completed').sort((a,b)=>a.due.localeCompare(b.due));
+const dueTag=t=>t.status==='Completed'?tag('Done','lime'):t.due<day(0)?tag('Overdue','red'):t.due===day(0)?tag('Today','orange'):tag(fmt(t.due),'');
+function attention(){
+ const r=[];
+ db.startups.forEach(s=>{const n=esc(app(s.app).name);
+  if(ago(s.updated)>=STALE)r.push([`${n}: no update in ${ago(s.updated)} days`,'Follow up and log progress','var(--orange)',`data-act="progress" data-id="${s.app}"`,'Update']);
+  if(!s.mentor)r.push([`${n} has no mentor`,esc(s.need),'var(--white)',`data-act="match" data-id="${s.app}"`,'Match'])});
+ db.apps.filter(a=>!['Selected','Not selected'].includes(a.stage)&&!scoresOf(a.id).length).forEach(a=>r.push([`${esc(a.name)} is unscored`,esc(a.stage)+' application','var(--lime)',`data-act="open" data-id="${a.id}"`,'Open']));
+ return r;
+}
+const head=(t,sub,act='')=>`<div class="head"><div><h1>${t}</h1><p class="sub">${sub}</p></div><div class="noprint">${act}</div></div>`;
+const card=(cls,title,body,extra='')=>`<section class="card ${cls}"><div class="top"><h2>${title}</h2>${extra}</div>${body}</section>`;
+const stat=(l,v,n,c,vals)=>`<section class="card s3"><h2>${l}</h2><div class="num">${v}</div><small>${n}</small><div class="dots" aria-hidden="true">${vals.map(h=>`<span>${Array.from({length:5},(_,i)=>`<i style="background:${i<h?c:'var(--line)'}"></i>`).join('')}</span>`).join('')}</div></section>`;
+function funnel(){const max=Math.max(1,...STAGES.map(s=>db.apps.filter(a=>a.stage===s).length)),c=['var(--white)','var(--white)','var(--orange)','var(--lime)','var(--red)'];
+ return `<div class="funnel">${STAGES.map((s,i)=>{const n=db.apps.filter(a=>a.stage===s).length;return `<button class="col" data-act="stagefilter" data-v="${s}" aria-label="${s}: ${n}"><div class="track"><div class="cap" style="height:${n/max*100}%;background:${c[i]}">${n}</div></div><small>${s}</small></button>`}).join('')}</div>`}
+function timeline(){if(!db.startups.length)return '<div class="empty">No startups yet. Move an application to Selected.</div>';
+ return `<div class="tl">${db.startups.map(s=>{const a=app(s.app),h=health(s);return `<div class="tlrow"><span>${esc(a.name)}</span><div class="lane"><button class="pillbar" style="width:${Math.max(s.milestones*20,12)}%;background:${h[1]}" data-act="progress" data-id="${s.app}" aria-label="${esc(a.name)}: ${s.milestones} of 5 milestones, ${h[0]}"><span class="av">${a.name.slice(-3)}</span><span>${s.milestones}/5</span></button></div></div>`}).join('')}<div class="axis mute">${[0,1,2,3,4,5].map(n=>`<span>${n}</span>`).join('')}</div></div><div class="legend"><span><i class="dot" style="background:var(--lime)"></i>On track</span><span><i class="dot" style="background:var(--orange)"></i>No update 14+ days</span><span><i class="dot" style="background:var(--white)"></i>Needs mentor</span></div>`}
+const V={
+overview(){const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening',at=attention(),sel=db.startups.length,open=byDue(),sa=avg(db.scores);
+ return head(g+', team',`${at.length} item${at.length===1?'':'s'} need attention across your programme.`,'<button class="btn" data-act="addapp">＋ Add application</button>')+
+ `<div class="grid">${stat('Applications',db.apps.length,'across all stages','var(--white)',STAGES.map(s=>Math.min(5,db.apps.filter(a=>a.stage===s).length)))}${stat('In cohort',sel,'selected startups','var(--lime)',db.startups.map(s=>s.milestones))}${stat('Avg jury score',sa??'—',`from ${db.scores.length} scorecards`,'var(--orange)',db.scores.slice(-9).map(s=>Math.max(1,Math.round((s.total-50)/10))))}${stat('Open actions',open.length,`${open.filter(t=>t.due<day(0)).length} overdue`,'var(--orange)',open.map(t=>t.due<day(0)?5:t.due===day(0)?4:2))}</div>
+ <div class="grid">${card('s5','Selection pipeline',funnel(),'<button class="ghost" data-act="go" data-v="applications">View applications →</button>')}${card('s7','Cohort milestones',timeline())}</div>
+ <div class="grid">${card('s7','Needs attention',at.slice(0,8).map(r=>`<div class="row"><div><b><i class="dot" style="background:${r[2]}"></i>${r[0]}</b><small>${r[1]}</small></div><button class="btn dim sm" ${r[3]}>${r[4]}</button></div>`).join('')||'<div class="empty">All clear.</div>',tag(at.length+' open','orange'))}${card('s5','Next actions',open.slice(0,5).map(t=>`<div class="row"><div><b>${esc(t.title)}</b><small>${esc(t.owner)}</small></div>${dueTag(t)}</div>`).join('')||'<div class="empty">Nothing pending.</div>')}</div>`},
+applications(){const sec=[...new Set(db.apps.map(a=>a.sector))].sort();
+ const l=db.apps.filter(a=>(a.name+' '+a.founder).toLowerCase().includes(F.q.toLowerCase())&&(!F.stage||a.stage===F.stage)&&(!F.sector||a.sector===F.sector));
+ return head('Applications','From first screening to final decision.','<button class="btn" data-act="addapp">＋ Add application</button>')+
+ `<div class="tools"><input data-f="q" id="q" placeholder="Search startup or founder" aria-label="Search" value="${esc(F.q)}"><select data-f="stage" aria-label="Stage"><option value="">All stages</option>${opts(STAGES,F.stage)}</select><select data-f="sector" aria-label="Sector"><option value="">All sectors</option>${opts(sec,F.sector)}</select></div>`+
+ table(['Startup','Sector','Founder','Stage','Jury score',''],l.map(a=>`<tr><td><b>${esc(a.name)}</b><br><small>${esc(a.email||'—')}</small></td><td>${esc(a.sector)}</td><td>${esc(a.founder)}</td><td>${tag(a.stage)}</td><td>${avg(scoresOf(a.id))??'<span class="mute">Not scored</span>'}</td><td><button class="btn dim sm" data-act="open" data-id="${a.id}">Open</button></td></tr>`))},
+jury(){const l=db.apps.map(a=>[a,scoresOf(a.id)]).sort((x,y)=>(avg(y[1])??-1)-(avg(x[1])??-1));
+ return head('Jury room','Ranked by average score out of 100. Four criteria, 25 points each.')+table(['Startup','Stage','Scorecards','Average','',''],l.map(([a,s])=>`<tr><td><b>${esc(a.name)}</b></td><td>${tag(a.stage)}</td><td>${s.length}</td><td><b>${avg(s)??'—'}</b></td><td><div class="meter"><i style="width:${avg(s)||0}%"></i></div></td><td><button class="btn dim sm" data-act="open" data-id="${a.id}">Open</button></td></tr>`))},
+cohort(){return head('Cohort','Progress, mentors and follow-ups for selected startups.')+table(['Startup','Status','Stage','Milestones','Mentor','Last update',''],db.startups.map(s=>{const a=app(s.app),h=health(s);return `<tr><td><b>${esc(a.name)}</b><br><small>${esc(a.sector)}</small></td><td>${tag(h[0],h[2])}</td><td>${s.stage}</td><td>${s.milestones}/5<div class="meter"><i style="width:${s.milestones*20}%"></i></div></td><td>${s.mentor?esc(mentor(s.mentor).name):`<button class="btn dim sm" data-act="match" data-id="${s.app}">Find mentor</button>`}</td><td>${fmt(s.updated)}<br><small>${ago(s.updated)} days ago</small></td><td><button class="btn dim sm" data-act="progress" data-id="${s.app}">Update</button></td></tr>`}))},
+mentors(){const s=startup(F.match)||db.startups[0];let left='<div class="empty">No startups in the cohort yet.</div>';
+ if(s){const low=x=>x.toLowerCase(),m=db.mentors.map(m=>{const sec=low(m.sectors+' '+m.expertise).includes(low(app(s.app).sector)),need=s.need.split(',').map(x=>low(x.trim())).filter(Boolean).some(n=>low(m.needs).includes(n)),stg=low(m.stage).includes(low(s.stage)),cur=s.mentor===m.id,free=m.slots-load(m.id);return{m,sec,need,stg,cur,free,score:Math.max(0,(sec?40:0)+(need?40:0)+(stg?20:0)-(free<=0&&!cur?30:0))}}).sort((a,b)=>b.score-a.score);
+  left=`<div class="tools"><select data-f="match" aria-label="Startup">${db.startups.map(x=>`<option value="${x.app}" ${x===s?'selected':''}>${esc(app(x.app).name)} · ${esc(app(x.app).sector)}</option>`).join('')}</select></div><small>Needs: ${esc(s.need)} · Stage: ${s.stage}</small>`+m.slice(0,4).map(x=>`<div class="row"><div><b>${esc(x.m.name)} <span class="tag ${x.score>=80?'lime':''}">${x.score}/100</span></b><small>${x.sec?'✓':'✕'} Sector · ${x.need?'✓':'✕'} Needs · ${x.stg?'✓':'✕'} Stage · ${Math.max(0,x.free)} slot(s) free</small></div><button class="btn sm" data-act="assign" data-id="${x.m.id}" data-v="${s.app}" ${x.cur||x.free<=0?'disabled':''}>${x.cur?'Assigned ✓':x.free<=0?'Full':'Assign'}</button></div>`).join('')+'<p class="mute">Score: sector 40, needs 40, stage 20, minus 30 if full. A guide only; your team decides.</p>'}
+ return head('Mentor matching','Fit by sector, need, stage and capacity.','<button class="btn" data-act="addmentor">＋ Add mentor</button>')+`<div class="grid">${card('s7','Match a startup',left)}${card('s5','Capacity',db.mentors.map(m=>`<div class="row"><div style="flex:1"><b>${esc(m.name)}</b><small>${esc(m.expertise)}</small><div class="meter"><i style="width:${m.slots?Math.min(100,load(m.id)/m.slots*100):100}%;background:${load(m.id)>=m.slots?'var(--orange)':'var(--lime)'}"></i></div></div><small>${load(m.id)}/${m.slots}</small></div>`).join(''))}</div>`},
+tasks(){const l=db.tasks.filter(t=>!F.type||t.type===F.type).sort((a,b)=>(a.status==='Completed')-(b.status==='Completed')||a.due.localeCompare(b.due));
+ return head('Tasks & events','Sorted by due date. Completed items sit at the bottom.','<button class="btn" data-act="addtask">＋ Add item</button>')+`<div class="tools"><select data-f="type" aria-label="Type"><option value="">All items</option>${opts(['Task','Event'],F.type)}</select></div>`+table(['Item','Type','Owner','Due','Status'],l.map(t=>`<tr><td><b>${esc(t.title)}</b></td><td>${t.type}</td><td>${esc(t.owner)}</td><td>${dueTag(t)}</td><td><select data-status="${t.id}" aria-label="Status">${opts(TS,t.status)}</select></td></tr>`))},
+documents(){return head('Documents','A shared register of templates and links.','<button class="btn" data-act="adddoc">＋ Add document</button>')+table(['Document','Category','Owner','Link',''],db.docs.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${tag(d.category,'')}</td><td>${esc(d.owner)}</td><td>${/^https?:\/\//i.test(d.url)?`<a style="color:var(--link)" href="${esc(d.url)}" target="_blank" rel="noopener">Open ↗</a>`:'<span class="mute">No link</span>'}</td><td><button class="btn dim sm" data-act="deldoc" data-id="${d.id}">Remove</button></td></tr>`))},
+reports(){const R={summary:'Cohort summary',pipeline:'Startup pipeline',scorecards:'Jury scorecards'};let b;
+ if(F.report==='summary')b=`<div class="grid">${card('s6','Applications by stage',funnel())}${card('s6','Cohort milestones',timeline())}</div>`;
+ else if(F.report==='pipeline')b=table(['Startup','Sector','Founder','Stage','Average score'],db.apps.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.sector)}</td><td>${esc(a.founder)}</td><td>${tag(a.stage)}</td><td>${avg(scoresOf(a.id))??'—'}</td></tr>`));
+ else b=table(['Startup','Juror','Round',...RUBRIC,'Total','Feedback'],db.scores.map(s=>`<tr><td><b>${esc(app(s.app).name)}</b></td><td>${esc(s.juror)}</td><td>${s.round}</td>${s.c.map(x=>`<td>${x}</td>`).join('')}<td><b>${s.total}</b></td><td>${esc(s.feedback)}</td></tr>`));
+ return head(R[F.report],'Cohort OS report · '+fmt(day(0)),'<button class="btn" data-act="print">Save as PDF</button>')+`<div class="tools">${Object.entries(R).map(([k,v])=>`<button class="btn sm ${F.report===k?'':'dim'}" data-act="report" data-v="${k}">${v}</button>`).join('')}</div>`+b}
+};
+function table(h,rows){return `<section class="card" style="margin-bottom:16px"><div class="tablewrap"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')||`<tr><td colspan="${h.length}" class="empty">Nothing to show.</td></tr>`}</tbody></table></div></section>`}
+function render(){$('#nav').innerHTML=Object.entries(PAGES).map(([k,v])=>`<button data-act="go" data-v="${k}" class="${k===page?'on':''}" ${k===page?'aria-current="page"':''}>${v}</button>`).join('');$('#main').innerHTML=V[page]()}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',2800)}
+let onSubmit;
+function modal(title,html,fn){$('#mt').textContent=title;$('#mb').innerHTML=html;onSubmit=fn;$('#back').classList.add('show');($('#mb input,#mb select')||$('[data-act=close]')).focus()}
+const close=()=>$('#back').classList.remove('show');
+const field=(n,l,a='',full='')=>`<label class="${full}">${l}<input name="${n}" ${a}></label>`;
+const submit=t=>`<div class="full"><button class="btn">${t}</button></div>`;
+function done(m){save();close();render();toast(m)}
+function open(id){const a=app(id),s=scoresOf(id);
+ modal(a.name,`<p>${tag(a.stage)} <span class="mute">${esc(a.sector)} · ${esc(a.founder)} · ${esc(a.email||'no email')}</span></p><p style="margin:12px 0">${esc(a.notes||'No notes yet.')}</p>${s.map(x=>`<div class="row"><div><b>${esc(x.juror)} · ${x.round}</b><small>${esc(x.feedback||'No written feedback')}</small></div><b>${x.total}/100</b></div>`).join('')||'<p class="mute">No scorecards yet.</p>'}<div class="tools" style="margin-top:14px"><button class="btn" data-act="score" data-id="${id}">＋ Add jury score</button><select data-move="${id}" aria-label="Move to stage">${opts(STAGES,a.stage)}</select></div>`)}
+function move(id,stage){const a=app(id),s=startup(id);
+ if(s&&stage!=='Selected'){if(!confirm(`Remove ${a.name} from the cohort? Its milestones and mentor will be cleared.`))return open(id);db.startups=db.startups.filter(x=>x!==s)}
+ a.stage=stage;if(stage==='Selected'&&!startup(id))db.startups.push({app:a.id,stage:'Idea',need:'GTM',mentor:null,milestones:0,updated:day(0)});
+ save();render();open(id);toast(`${a.name} moved to ${stage}.`)}
+function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textContent=t==='light'?'☾ Dark':'☀ Light';try{localStorage.setItem(KEY+'.theme',t)}catch(e){}}
+let saved;try{saved=localStorage.getItem(KEY+'.theme')}catch(e){}
+setTheme(saved==='dark'?'dark':'light');
+const act={
+theme:()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light'),
+go:d=>{page=d.v;render();scrollTo(0,0)},
+stagefilter:d=>{F.stage=d.v;F.q=F.sector='';act.go({v:'applications'})},
+close,open:d=>open(+d.id),print:()=>print(),report:d=>{F.report=d.v;render()},
+reset:()=>{
+  if(!confirm('Clear this workspace? All applications, scorecards, mentors, cohort records, tasks, events and documents saved in this browser will be removed.'))return;
+  db=emptyDB();
+  page='overview';
+  F={q:'',stage:'',sector:'',type:'',match:null,report:'summary'};
+  close();
+  save();
+  render();
+  window.scrollTo({top:0,behavior:'instant'});
+  toast('Workspace cleared. You can now start fresh.');
+},
+restore:()=>{
+  if(!confirm('Restore the original fictional demo data? Your current workspace records will be replaced.'))return;
+  db=seed();
+  page='overview';
+  F={q:'',stage:'',sector:'',type:'',match:null,report:'summary'};
+  close();
+  save();
+  render();
+  window.scrollTo({top:0,behavior:'instant'});
+  toast('Demo data restored.');
+},
+match:d=>{F.match=+d.id;act.go({v:'mentors'})},
+assign:d=>{const s=startup(d.v),m=mentor(d.id);if(s.mentor===m.id||load(m.id)>=m.slots)return;s.mentor=m.id;done(`${m.name} assigned to ${app(s.app).name}.`)},
+deldoc:d=>{if(confirm('Remove this document?')){db.docs=db.docs.filter(x=>x.id!=d.id);done('Document removed.')}},
+progress:d=>{const s=startup(d.id);modal('Update '+app(s.app).name,`<form>${field('m','Milestones done (out of 5)',`type="number" min="0" max="5" required value="${s.milestones}"`)}${field('u','Update date',`type="date" required max="${day(0)}" value="${day(0)}"`)}${field('need','Current support needs (comma separated)',`value="${esc(s.need)}"`,'full')}<label class="full">Startup stage<select name="stage">${opts(['Idea','Early','Growth'],s.stage)}</select></label>${submit('Save progress')}</form>`,f=>{Object.assign(s,{milestones:+f.m,updated:f.u,need:f.need,stage:f.stage});done('Progress saved.')})},
+score:d=>{const a=app(d.id);modal('Scorecard · '+a.name,`<form>${field('juror','Jury member','required')}<label>Round<select name="round">${opts(['Semi-final','Final'])}</select></label>${RUBRIC.map((r,i)=>field('c'+i,r+' (0–25)','type="number" min="0" max="25" required')).join('')}<label class="full">Written feedback<textarea name="feedback" rows="3"></textarea></label>${submit('Submit scorecard')}</form>`,f=>{const c=RUBRIC.map((_,i)=>+f['c'+i]);db.scores.push({app:a.id,juror:f.juror,round:f.round,c,total:c.reduce((x,y)=>x+y),feedback:f.feedback});done('Scorecard recorded.')})},
+addapp:()=>modal('Add application',`<form>${field('name','Startup name','required')}${field('sector','Sector','required')}${field('founder','Founder','required')}${field('email','Email','type="email"')}<label class="full">Screening notes<textarea name="notes" rows="3"></textarea></label>${submit('Save application')}</form>`,f=>{db.apps.push({id:nid(),...f,stage:'Screening'});done('Application added to Screening.')}),
+addmentor:()=>modal('Add mentor',`<form>${field('name','Name','required')}${field('expertise','Expertise')}${field('sectors','Sectors')}${field('needs','Can support with')}${field('stage','Suitable stages')}${field('slots','Slots','type="number" min="0" value="2" required')}${submit('Save mentor')}</form>`,f=>{db.mentors.push({id:nid(),...f,slots:+f.slots});done('Mentor added.')}),
+addtask:()=>modal('Add task or event',`<form>${field('title','Title','required','full')}<label>Type<select name="type">${opts(['Task','Event'])}</select></label>${field('owner','Owner','required value="Programme team"')}${field('due','Due date',`type="date" required value="${day(0)}"`)}<label>Status<select name="status">${opts(TS)}</select></label>${submit('Save item')}</form>`,f=>{db.tasks.push({id:nid(),...f});done('Added to planner.')}),
+adddoc:()=>modal('Add document',`<form>${field('name','Document name','required','full')}${field('category','Category','value="Programme"')}${field('owner','Owner','value="Programme team"')}${field('url','Share link','type="url" placeholder="https://"','full')}${submit('Save reference')}</form>`,f=>{db.docs.push({id:nid(),...f});done('Document added.')})
+};
+document.addEventListener('click',e=>{if(e.target.id==='back')return close();const b=e.target.closest('[data-act]');if(b&&!b.disabled)act[b.dataset.act](b.dataset)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));for(const k in f)f[k]=f[k].trim();if([...e.target.querySelectorAll('[required]')].some(i=>!i.value.trim()))return toast('Fill in the required fields.');onSubmit(f)});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.move)move(+d.move,e.target.value);else if(d.status){db.tasks.find(t=>t.id==d.status).status=e.target.value;done('Status updated.')}else if(d.f&&d.f!=='q'){F[d.f]=e.target.value;render()}});
+document.addEventListener('input',e=>{if(e.target.dataset.f==='q'){F.q=e.target.value;const p=e.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(p,p)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+render();
+</script>
+</body>
+</html>
