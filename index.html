@@ -2,8 +2,9 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cohort OS — Startup programme workspace</title>
+<meta name="claude:search" content="Cohort OS is an open-source prototype workspace for incubators and accelerators. It covers applications, jury scoring, mentor matching, events, attendance and tasks, with five simulated role portals (programme team, applicant, jury, participant, mentor). Colourful lime, lavender and orange dashboard with fictional demo data and a dark mode.">
 <meta name="description" content="Cohort OS is an open-source prototype for managing startup programme operations. Explore fictional demo experiences for programme teams, applicants, jury members, participants and mentors.">
 <meta property="og:title" content="Cohort OS — Programme workspace">
 <meta property="og:description" content="Run selection, jury scoring, mentoring and follow-ups in one place.">
@@ -123,6 +124,70 @@ b,strong,.btn,.tag,.ghost,.brand-name,.lp-brand,.side-link.on,th{font-weight:600
 .lp-hero h1{font-size:clamp(28px,2.6vw,36px);line-height:1.2;max-width:21ch}.lp-hero p{font-size:15px;line-height:1.6}
 .lp-pick{margin:0 auto;align-self:start;padding-top:clamp(112px,20vh,168px)}.lp-pick h2{font-size:20px;line-height:1.2;margin-bottom:20px}
 @media(max-width:820px){.lp-hero{padding:20px 18px 24px;gap:0}.lp-brand{position:static;margin-bottom:20px}.lp-pick{padding:22px 16px}}
+#nbadge:not(:empty){margin-left:6px;background:#FFA02E;color:#141414;border-radius:99px;padding:0 7px;font-size:12px;font-weight:700}
+.att-wrap,.tv{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.att-chip{border:1.5px solid currentColor;border-radius:99px;padding:5px 12px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.att-chip.on{background:#B5F052;color:#141414;border-color:#141414}
+/* identity pass: Reference A palette, warm-grey cards, oversized type, dotted stats, pill pipeline */
+:root,[data-theme=light]{--bg:#fff;--card:#F1F1ED;--card2:#E7E7E1;--line:#DEDED7;--ink:#141414;--mute:#5a5a55;--lime:#B5F052;--orange:#FFA02E;--white:#C5B5F5;--red:#FF7A6B;--link:#141414}
+:root[data-theme=dark]{--bg:#141414;--card:#1F1F1D;--card2:#2A2A27;--line:#3A3A36;--ink:#F4F4EF;--mute:#A5A59E;--lime:#B5F052;--orange:#FFA02E;--white:#C5B5F5;--red:#FF7A6B;--link:#B5F052}
+.sidebar{background:var(--bg)}
+.card{border:0;box-shadow:none;border-radius:32px;padding:28px;background:var(--card)}
+.card h2{font-weight:800;letter-spacing:-.02em}
+h1,.content h1{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.05em;font-weight:800;max-width:none}
+.num{font-size:64px;font-weight:800;letter-spacing:-.04em}
+.brand-mark{border-radius:50%;background:#B5F052;color:#141414;font-weight:800}
+.side-link{border-radius:999px;padding:11px 16px;font-weight:650}
+.side-link.on{background:#141414;color:#fff}
+[data-theme=dark] .side-link.on{background:#B5F052;color:#141414}
+.btn{background:#B5F052;color:#141414;border-radius:999px;font-weight:700}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;min-height:12px}
+.dots i{width:12px;height:12px;border-radius:50%;display:block}
+.dleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:12px;font-size:12px;color:var(--mute)}
+.dleg span{display:inline-flex;align-items:center;gap:5px}.dleg i{width:8px;height:8px;border-radius:50%;display:block}
+.pp{display:flex;align-items:flex-end;justify-content:space-between;gap:4px;height:250px}
+.ppc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.ppl{position:absolute;top:0;bottom:34px;width:1px;background:rgba(128,128,128,.35)}
+.ppb{position:relative;width:min(46px,90%);border-radius:999px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-weight:800;color:#141414;transition:transform .15s}
+.ppc:hover .ppb{transform:translateY(-3px)}
+.ppc small{margin-top:10px;font-size:11px;line-height:1.2;text-align:center;color:var(--mute);height:26px}
+.side-link{background:transparent}.side-link:hover{background:var(--card2)}.side-link.on,.side-link.on:hover{background:#141414}[data-theme=dark] .side-link.on,[data-theme=dark] .side-link.on:hover{background:#B5F052}.topbar{background:var(--bg)}.pillbar{height:50px;min-width:100px}
+#entry{display:block;min-height:100vh;background:var(--bg);color:var(--ink);padding:28px clamp(20px,5vw,72px) 48px}
+#entry[hidden]{display:none}
+.en-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.en-top .brand-mark{width:56px;height:56px;font-size:22px}
+.en-pill{background:var(--card);color:var(--ink);border-radius:999px;padding:14px 22px;font-weight:650;font-size:15px}
+.en-pill.on{background:#141414;color:#fff}[data-theme=dark] .en-pill.on{background:#B5F052;color:#141414}
+.en-spacer{flex:1}
+.en-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:stretch;margin:48px 0 24px}
+.en-hero h1{max-width:13ch;font-size:clamp(40px,5.4vw,72px)}.en-flow{grid-column:auto}
+.en-hero p{font-size:18px;color:var(--mute);max-width:44ch;margin-top:18px;line-height:1.5}
+.en-roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.en-role{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border-radius:32px;padding:24px;min-height:210px;color:var(--ink);transition:transform .15s}
+.en-role:hover{transform:translateY(-4px)}
+.en-ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800;color:#141414;margin-bottom:14px}
+.en-role b{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.en-role small{font-size:14px;color:var(--mute);line-height:1.4}
+.en-go{margin-top:auto;background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px}
+.en-role.r0{background:#B5F052;color:#141414}.en-role.r0 small{color:#2b3a10}.en-role.r0 .en-ico{background:#141414;color:#B5F052}.en-role.r0 .en-go{background:#fff;color:#141414}
+.en-role.r1 .en-ico{background:#C5B5F5}.en-role.r2 .en-ico{background:#FFA02E}.en-role.r3 .en-ico{background:#B5F052}.en-role.r4 .en-ico{background:#FF7A6B}
+.en-note{margin-top:22px}
+.flow{list-style:none;display:grid;gap:14px;margin-top:18px}
+.flow li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center}
+.flow i{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#141414}
+.flow b{font-weight:800}.flow small{color:var(--mute)}
+#main:not([data-dash]) h1{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.035em}
+#main:not([data-dash]) .card{border-radius:24px;padding:20px 22px}
+.fr i{height:12px;border-radius:99px}.fr u{background:var(--lime);border-radius:99px}
+
+@media(max-width:860px){.en-hero{grid-template-columns:minmax(0,1fr);margin-top:32px}.en-hero h1{max-width:none}.en-pill{padding:11px 16px;font-size:14px}.en-top .brand-mark{width:46px;height:46px}}
+.av{width:38px;height:38px;background:#141414;color:#fff;font-weight:800}
+@media(max-width:700px){.card{padding:20px;border-radius:26px}h1,.content h1{font-size:clamp(34px,11vw,48px)}.num{font-size:48px}}
+
+.note-row{padding:10px 0;border-bottom:1px solid rgba(128,128,128,.25)}.note-row.unread b::before{content:"● ";color:#FFA02E}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+.demo-persona-label{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:10px;font-weight:650;white-space:nowrap}.demo-persona-label select{max-width:170px;min-width:105px;border:1px solid var(--line);border-radius:9px;background:var(--card2);color:var(--ink);padding:7px 9px;font-size:11px}.demo-persona-label select:focus-visible{outline:2px solid var(--link);outline-offset:2px}@media(max-width:760px){.topbar{padding:0 14px}.top-actions{gap:5px}.demo-persona-label{font-size:0}.demo-persona-label select{max-width:120px;min-width:92px;font-size:10px;padding:6px}.top-actions .switch-experience span{display:none}}
 </style>
 </head>
 <body>
@@ -134,10 +199,10 @@ b,strong,.btn,.tag,.ghost,.brand-name,.lp-brand,.side-link.on,th{font-weight:600
   <div class="portal-context"><span class="portal-context-label">Current experience</span><strong id="portalName">Programme team</strong></div>
   <nav id="nav" aria-label="Main navigation"></nav>
   <div class="side-spacer"></div>
-  <div class="side-footer"><button data-act="theme" id="theme">◐ Appearance</button><button data-act="reset" id="reset">↺ Reset demo</button></div>
+  <div class="side-footer"><button data-act="theme" id="theme">◐ Appearance</button><button data-act="restore" id="restore">⟲ Restore demo</button><button data-act="reset" id="reset">↺ Reset workspace</button></div>
  </aside>
  <section class="workspace">
-  <div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="ghost mobile-menu" data-act="menu">☰</button><div class="crumb" id="crumb">Workspace / Overview</div></div><div class="top-actions"><span class="tag lime">Demo</span><button class="ghost switch-experience" data-act="portalhome">↗ <span>Switch experience</span></button></div></div>
+  <div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="ghost mobile-menu" data-act="menu">☰</button><div class="crumb" id="crumb">Workspace / Overview</div></div><div class="top-actions"><span class="tag lime">Demo</span><button class="ghost" data-act="notifs" aria-label="Notifications">🔔<span id="nbadge"></span></button><button class="ghost switch-experience" data-act="portalhome">↗ <span>Switch experience</span></button></div></div>
   <main id="main" class="content"></main>
   <div class="foot"><span>Fictional demo data · Changes stay in this browser.</span><span>Cohort OS · Prototype</span></div>
  </section>
@@ -149,9 +214,9 @@ b,strong,.btn,.tag,.ghost,.brand-name,.lp-brand,.side-link.on,th{font-weight:600
 let STAGES=[];
 const KEY='cohortos.v3',TS=['Open','In progress','Scheduled','Completed'],STALE=14;
 const TEAM_NAV=[['WORKSPACE',[['overview','Overview','⌂'],['programmes-admin','Programmes','▦'],['cohorts-admin','Cohorts','◉']]],['SELECTION',[['applications','Applications','▤'],['jury','Jury evaluations','◇']]],['COHORT & SUPPORT',[['cohort','Ventures & cohort','◉'],['mentors','Mentor matching','✳']]],['OPERATIONS',[['events','Events','▦'],['tasks','Tasks','✓'],['documents','Documents','▧']]],['INSIGHTS',[['reports','Reports','▥']]]];
-const PORTALS={team:{name:'Programme team',desc:'Start here: see how the whole programme runs',pages:['overview','programmes-admin','cohorts-admin','applications','jury','cohort','mentors','events','tasks','documents','reports']},applicant:{name:'Applicant portal',desc:'Apply to a programme and follow your status',pages:['app-home','programmes','my-application','app-profile']},jury:{name:'Jury portal',desc:'Score applications, round by round',pages:['jury-home','assigned','jury-history','jury-profile']},participant:{name:'Participant portal',desc:'Track your milestones and schedule',pages:['participant-home','my-venture','my-milestones','my-schedule','my-mentors','resources']},mentor:{name:'Mentor portal',desc:'See your ventures and sessions',pages:['mentor-home','mentor-ventures','mentor-sessions','mentor-profile']}};
-const PORTAL_NAV={applicant:[['DISCOVER',[['app-home','Dashboard','⌂'],['programmes','Explore programmes','▦']]],['APPLICATION',[['my-application','My applications','▤']]],['ACCOUNT',[['app-profile','My profile','◉']]]],jury:[['REVIEW',[['jury-home','Dashboard','⌂'],['assigned','Assigned applications','▤']]],['EVALUATION',[['jury-history','Submitted evaluations','◇']]],['ACCOUNT',[['jury-profile','My profile','◉']]]],participant:[['MY PROGRAMME',[['participant-home','Dashboard','⌂'],['my-venture','My venture','◉'],['my-milestones','Milestones','✓'],['my-schedule','Programme schedule','▦']]],['SUPPORT',[['my-mentors','My mentors','✳'],['resources','Resources','▧']]]],mentor:[['MENTORING',[['mentor-home','Dashboard','⌂'],['mentor-ventures','Assigned ventures','◉'],['mentor-sessions','Mentoring sessions','▦']]],['ACCOUNT',[['mentor-profile','My profile','◉']]]]};
-const PAGE_LABELS={overview:'Overview','programmes-admin':'Programme directory','cohorts-admin':'Cohorts',applications:'Applications',jury:'Jury evaluations',cohort:'Ventures & cohort',mentors:'Mentor matching',events:'Events',tasks:'Tasks',documents:'Documents',reports:'Reports','app-home':'Dashboard',programmes:'Explore programmes','my-application':'My applications','app-profile':'My profile','jury-home':'Dashboard',assigned:'Assigned applications','jury-history':'Submitted evaluations','jury-profile':'My profile','participant-home':'Dashboard','my-venture':'My venture','my-milestones':'Milestones','my-schedule':'Programme schedule','my-mentors':'My mentors',resources:'Resources','mentor-home':'Dashboard','mentor-ventures':'Assigned ventures','mentor-sessions':'Mentoring sessions','mentor-profile':'My profile'};
+const PORTALS={team:{name:'Programme team',desc:'Start here: see how the whole programme runs',pages:['overview','programmes-admin','cohorts-admin','applications','jury','cohort','mentors','events','tasks','documents','reports']},applicant:{name:'Applicant portal',desc:'Apply to a programme and follow your status',pages:['app-home','programmes','my-application','app-profile']},jury:{name:'Jury portal',desc:'Score applications, round by round',pages:['jury-home','assigned','jury-history','jury-profile']},participant:{name:'Participant portal',desc:'Track your milestones and schedule',pages:['participant-home','my-venture','my-milestones','my-schedule','my-mentors','my-tasks','resources']},mentor:{name:'Mentor portal',desc:'See your ventures and sessions',pages:['mentor-home','mentor-ventures','mentor-sessions','mentor-profile']}};
+const PORTAL_NAV={applicant:[['DISCOVER',[['app-home','Dashboard','⌂'],['programmes','Explore programmes','▦']]],['APPLICATION',[['my-application','My applications','▤']]],['ACCOUNT',[['app-profile','My profile','◉']]]],jury:[['REVIEW',[['jury-home','Dashboard','⌂'],['assigned','Assigned applications','▤']]],['EVALUATION',[['jury-history','Submitted evaluations','◇']]],['ACCOUNT',[['jury-profile','My profile','◉']]]],participant:[['MY PROGRAMME',[['participant-home','Dashboard','⌂'],['my-venture','My venture','◉'],['my-milestones','Milestones','✓'],['my-schedule','Programme schedule','▦']]],['SUPPORT',[['my-mentors','My mentors','✳'],['my-tasks','My action items','✓'],['resources','Resources','▧']]]],mentor:[['MENTORING',[['mentor-home','Dashboard','⌂'],['mentor-ventures','Assigned ventures','◉'],['mentor-sessions','Mentoring sessions','▦']]],['ACCOUNT',[['mentor-profile','My profile','◉']]]]};
+const PAGE_LABELS={overview:'Overview','programmes-admin':'Programme directory','cohorts-admin':'Cohorts',applications:'Applications',jury:'Jury evaluations',cohort:'Ventures & cohort',mentors:'Mentor matching',events:'Events',tasks:'Tasks',documents:'Documents',reports:'Reports','app-home':'Dashboard',programmes:'Explore programmes','my-application':'My applications','app-profile':'My profile','jury-home':'Dashboard',assigned:'Assigned applications','jury-history':'Submitted evaluations','jury-profile':'My profile','participant-home':'Dashboard','my-venture':'My venture','my-milestones':'Milestones','my-schedule':'Programme schedule','my-mentors':'My mentors','my-tasks':'My action items',resources:'Resources','mentor-home':'Dashboard','mentor-ventures':'Assigned ventures','mentor-sessions':'Mentoring sessions','mentor-profile':'My profile'};
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
 const fmt=s=>new Date(s+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
@@ -168,15 +233,15 @@ function seed(){
  const U=(app,stage,need,mentor,milestones,u)=>({app,cohortId:101,stage,need,mentor,milestones,updated:day(-u)});
  const startups=[U(5,'Early','Fundraising, Product',3,3,2),U(10,'Growth','GTM, Partnerships',6,4,4),U(3,'Early','Pilot design, Partnerships',4,2,19),U(2,'Idea','Operations, Partnerships',2,2,6),U(7,'Early','GTM, Team building',null,3,3),U(1,'Idea','GTM, Fundraising',1,1,23)];
  const T=(id,title,type,owner,d,status)=>({id,title,type,owner,due:day(d),status});
- const tasks=[T(1,'Review semi-final scorecards','Task','Programme team',-2,'In progress'),T(2,'Check in with Venture 001 founder','Task','Team member',0,'Open'),T(5,'Publish selection results','Task','Team member',-6,'Completed')];
- const events=[{id:3,title:'Mentor office hours',category:'Mentoring',owner:'Programme team',date:day(3),status:'Scheduled',format:'Online',participants:6},{id:4,title:'Final jury briefing',category:'Jury',owner:'Team member',date:day(6),status:'Scheduled',format:'In person',participants:8}];
- const sessions=[{id:1,mentor:1,app:5,date:day(4),status:'Scheduled',topic:'GTM planning'},{id:2,mentor:1,app:1,date:day(9),status:'Scheduled',topic:'Fundraising readiness'}];
- const docs=[{id:1,name:'Programme guide',category:'Programme',owner:'Programme team',url:''},{id:2,name:'Evaluation sheet',category:'Selection',owner:'Programme team',url:''},{id:3,name:'Progress update template',category:'Cohort',owner:'Programme team',url:''}];
- return {events,sessions,programmes:[{id:1,name:'Programme A',type:'Accelerator',status:'Active',start:'2026-10-01',end:'2027-03-31',cohorts:1},{id:2,name:'Programme B',type:'Incubation',status:'Planning',start:'2027-01-15',end:'2027-07-15',cohorts:1}],cohorts:[{id:101,programmeId:1,name:'Cohort 2026',status:'Active',start:'2026-10-01',end:'2027-03-31',capacity:15},{id:201,programmeId:2,name:'Cohort 2027',status:'Planning',start:'2027-01-15',end:'2027-07-15',capacity:12}],apps,scores,mentors,startups,tasks,docs};
+ const tasks=[T(1,'Review semi-final scorecards','Task','Programme team',-2,'In progress'),T(2,'Check in with Venture 001 founder','Task','Team member',0,'Open'),T(5,'Publish selection results','Task','Team member',-6,'Completed')].map(t=>({...t,programmeId:1}));
+ const events=[{id:3,title:'Mentor office hours',category:'Mentoring',owner:'Programme team',date:day(3),status:'Scheduled',format:'Online',participants:6,programmeId:1},{id:4,title:'Final jury briefing',category:'Jury',owner:'Team member',date:day(6),status:'Scheduled',format:'In person',participants:8,programmeId:1}];
+ const sessions=[{id:1,mentor:3,app:5,date:day(4),status:'Scheduled',topic:'GTM planning',programmeId:1},{id:2,mentor:1,app:1,date:day(9),status:'Scheduled',topic:'Fundraising readiness',programmeId:1}];
+ const docs=[{id:1,name:'Programme guide',category:'Programme',owner:'Programme team',url:'',programmeId:1},{id:2,name:'Evaluation sheet',category:'Selection',owner:'Programme team',url:'',programmeId:1},{id:3,name:'Progress update template',category:'Cohort',owner:'Programme team',url:'',programmeId:1}];
+ return {demo:true,events,sessions,programmes:[{id:1,name:'Programme A',type:'Accelerator',status:'Active',start:'2026-10-01',end:'2027-03-31',cohorts:1},{id:2,name:'Programme B',type:'Incubation',status:'Planning',start:'2027-01-15',end:'2027-07-15',cohorts:1}],cohorts:[{id:101,programmeId:1,name:'Cohort 2026',status:'Active',start:'2026-10-01',end:'2027-03-31',capacity:15},{id:201,programmeId:2,name:'Cohort 2027',status:'Planning',start:'2027-01-15',end:'2027-07-15',capacity:12}],apps,scores,mentors,startups,tasks,docs};
 }
 const defRounds=()=>[{name:'Semi-final',criteria:[['Problem & market',25],['Business model',25],['Innovation',25],['Team & execution',25]]},{name:'Final',criteria:[['Traction',25],['Scalability',25],['Financial viability',25],['Pitch & team',25]]}];
 const trackOf=s=>/Health|wellness/.test(s)?'Health':/Agri|Food/.test(s)?'Food & agriculture':/Climate|energy|Circular/.test(s)?'Climate':'Open';
-const fix=d=>{d.rounds??=defRounds();d.tracks??=['Health','Food & agriculture','Climate','Open'];d.apps.forEach(a=>a.track??=trackOf(a.sector));d.scores.forEach(s=>{s.crit??=d.rounds.find(r=>r.name===s.round)?.criteria||[];s.max??=s.crit.reduce((n,c)=>n+c[1],0)||100});return d};
+const fix=d=>{(d.programmes||[]).forEach(p=>{if(p.name==='Programme A')p.name='Programme Alpha';if(p.name==='Programme B')p.name='Programme Beta'});(d.mentors||[]).forEach(m=>{m.name=m.name.replace(/^Advisor /,'Mentor ')});d.notifications??=[];d.coi??=[];d.attendance??={};d.juryAssignments??=[];if(d.demo&&!d.notifications.length&&d.apps.length)d.notifications=[{id:1,portal:'applicant',text:'Your application status was updated.',at:day(-1),read:false},{id:2,portal:'jury',text:'Scorecards are due this week.',at:day(-1),read:false},{id:3,portal:'participant',text:'Mentor office hours are coming up.',at:day(0),read:false},{id:4,portal:'mentor',text:'A new mentoring session was scheduled.',at:day(0),read:false},{id:5,portal:'team',text:'Scorecards need review.',at:day(-2),read:false}];d.rounds??=defRounds();d.tracks??=['Health','Food & agriculture','Climate','Open'];d.apps.forEach(a=>a.track??=trackOf(a.sector));d.scores.forEach(s=>{s.crit??=d.rounds.find(r=>r.name===s.round)?.criteria||[];s.max??=s.crit.reduce((n,c)=>n+c[1],0)||100});return d};
 const rd=n=>db.rounds.find(r=>r.name===n),maxOf=r=>r?r.criteria.reduce((n,c)=>n+c[1],0):100;
 const roundScores=(id,n)=>db.scores.filter(s=>s.app==id&&s.round===n);
 const latest=id=>{for(const r of [...db.rounds].reverse()){const l=roundScores(id,r.name);if(l.length)return `${avg(l)}/${maxOf(r)}<br><small>${esc(r.name)}</small>`}return '<span class="mute">Not scored</span>'};
@@ -206,7 +271,7 @@ const byDue=()=>db.tasks.filter(t=>t.status!=='Completed').sort((a,b)=>a.due.loc
 const dueTag=t=>t.status==='Completed'?tag('Done','lime'):t.due<day(0)?tag('Overdue','red'):t.due===day(0)?tag('Today','orange'):tag(fmt(t.due),'');
 function attention(){
  const r=[];
- db.startups.forEach(s=>{const n=esc(app(s.app).name);
+ db.startups.forEach(s=>{const n=esc(app(s.app)?.name||'Unlinked venture');
   if(ago(s.updated)>=STALE)r.push([`${n}: no update in ${ago(s.updated)} days`,'Follow up and log progress','var(--orange)',`data-act="progress" data-id="${s.app}"`,'Update']);
   if(!s.mentor)r.push([`${n} has no mentor`,esc(s.need),'var(--white)',`data-act="match" data-id="${s.app}"`,'Match'])});
  db.apps.filter(a=>rd(a.stage)&&!roundScores(a.id,a.stage).length).forEach(a=>r.push([`${esc(a.name)} is unscored`,esc(a.stage)+' application','var(--lime)',`data-act="open" data-id="${a.id}"`,'Open']));
@@ -214,17 +279,20 @@ function attention(){
 }
 const head=(t,sub,act='')=>`<div class="head"><div><h1>${t}</h1><p class="sub">${sub}</p></div><div class="noprint">${act}</div></div>`;
 const card=(cls,title,body,extra='')=>`<section class="card ${cls}"><div class="top"><h2>${title}</h2>${extra}</div>${body}</section>`;
-const stat=(l,v,n,c,vals)=>`<section class="card s3"><h2>${l}</h2><div class="num">${v}</div><small>${n}</small></section>`;
+const stageCol=i=>{const n=STAGES.length;return i===n-1?'var(--red)':i===n-2?'var(--lime)':i%2?'var(--orange)':'var(--white)'};
+const stat=(l,v,n)=>`<section class="card s3 stat"><h2>${l}</h2><div class="num">${v}</div><small>${n||''}</small></section>`;
+function pipePills(ro){if(!db.apps.length)return '<div class="empty">No applications yet.</div>';const c=STAGES.map(x=>db.apps.filter(a=>a.stage===x).length),max=Math.max(1,...c),n=STAGES.length,col=i=>i===n-1?'#FF7A6B':i===n-2?'#B5F052':i%2?'#FFA02E':'#C5B5F5';
+ return `<div class="pp">${STAGES.map((x,i)=>`<${ro?'div':'button'} class="ppc" ${ro?'':`data-act="stagefilter" data-v="${esc(x)}"`} aria-label="${esc(x)}: ${c[i]}"><span class="ppl"></span><span class="ppb" style="height:${Math.max(40,Math.round(c[i]/max*190))}px;background:${col(i)}">${c[i]}</span><small>${esc(x)}</small></${ro?'div':'button'}>`).join('')}</div>`}
 function funnel(){const c=STAGES.map(s=>db.apps.filter(a=>a.stage===s).length),max=Math.max(1,...c);
  return STAGES.map((s,i)=>`<button class="fr" data-act="stagefilter" data-v="${esc(s)}"><span>${esc(s)}</span><i><u style="width:${c[i]/max*100}%"></u></i><b>${c[i]}</b></button>`).join('')}
 function timeline(){if(!db.startups.length)return '<div class="empty">No startups yet. Move an application to Selected.</div>';
- return `<div class="tl">${db.startups.map(s=>{const a=app(s.app),h=health(s);return `<div class="tlrow"><span>${esc(a.name)}</span><div class="lane"><button class="pillbar" style="width:${Math.max(s.milestones*20,12)}%;background:${h[1]}" data-act="progress" data-id="${s.app}" aria-label="${esc(a.name)}: ${s.milestones} of 5 milestones, ${h[0]}"><span class="av">${a.name.slice(-3)}</span><span>${s.milestones}/5</span></button></div></div>`}).join('')}<div class="axis mute">${[0,1,2,3,4,5].map(n=>`<span>${n}</span>`).join('')}</div></div><div class="legend"><span><i class="dot" style="background:var(--lime)"></i>On track</span><span><i class="dot" style="background:var(--orange)"></i>No update 14+ days</span><span><i class="dot" style="background:var(--white)"></i>Needs mentor</span></div>`}
+ return `<div class="tl">${db.startups.filter(s=>app(s.app)).map(s=>{const a=app(s.app),h=health(s);return `<div class="tlrow"><span>${esc(a.name)}</span><div class="lane"><button class="pillbar" style="width:${Math.max(s.milestones*20,12)}%;background:${h[1]}" data-act="progress" data-id="${s.app}" aria-label="${esc(a.name)}: ${s.milestones} of 5 milestones, ${h[0]}"><span class="av">${a.name.slice(-3)}</span><span>${s.milestones}/5</span></button></div></div>`}).join('')}<div class="axis mute">${[0,1,2,3,4,5].map(n=>`<span>${n}</span>`).join('')}</div></div><div class="legend"><span><i class="dot" style="background:var(--lime)"></i>On track</span><span><i class="dot" style="background:var(--orange)"></i>No update 14+ days</span><span><i class="dot" style="background:var(--white)"></i>Needs mentor</span></div>`}
 const V={
 overview(){const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening',at=attention(),sel=db.startups.length,open=byDue(),sa=avg(db.scores);
  return head(g+', team',`${at.length} item${at.length===1?'':'s'} need attention across your programme.`,'<button class="btn" data-act="addapp">＋ Add application</button>')+
- `<div class="grid">${card('s7','Needs attention',at.slice(0,8).map(r=>`<div class="row"><div><b><i class="dot" style="background:${r[2]}"></i>${r[0]}</b><small>${r[1]}</small></div><button class="btn dim sm" ${r[3]}>${r[4]}</button></div>`).join('')||`<div class="empty">${db.apps.length?'All clear.':'Start here: add a programme, then a cohort, then your first application.'}</div>`,tag(at.length+' open','orange'))}${card('s5','Next actions',open.slice(0,5).map(t=>`<div class="row"><div><b>${esc(t.title)}</b><small>${esc(t.owner)}</small></div>${dueTag(t)}</div>`).join('')||'<div class="empty">Nothing pending.</div>')}</div>
- <div class="grid">${stat('Applications',db.apps.length,'across all stages','var(--white)',STAGES.map(s=>Math.min(5,db.apps.filter(a=>a.stage===s).length)))}${stat('In cohort',sel,'selected startups','var(--lime)',db.startups.map(s=>s.milestones))}${stat('Scorecards',db.scores.length,`across ${db.rounds.length} rounds`,'',[])}${stat('Open actions',open.length,`${open.filter(t=>t.due<day(0)).length} overdue`,'var(--orange)',open.map(t=>t.due<day(0)?5:t.due===day(0)?4:2))}</div>
- <div class="grid">${card('s5','Selection pipeline',funnel(),'<button class="ghost" data-act="go" data-v="applications">View applications →</button>')}${card('s7','Cohort milestones',timeline())}</div>`},
+ `<div class="grid">${stat('Applications',db.apps.length,'one dot per application',db.apps.map(a=>[stageCol(STAGES.indexOf(a.stage)),a.name+' · '+a.stage]),STAGES.map((x,i)=>[stageCol(i),x]))}${stat('In cohort',sel,'one dot per venture',db.startups.map(x=>{const h=health(x);return [h[1],(app(x.app)?.name||'Venture')+' · '+h[0]]}),[['var(--lime)','On track'],['var(--orange)','At risk'],['var(--white)','Needs mentor']])}${stat('Avg jury score',db.scores.length?sa:'–','one dot per scorecard',db.scores.map(x=>{const m=x.max||100,p=x.total/m;return [p>=.8?'var(--lime)':p>=.6?'var(--white)':'var(--orange)',x.juror+' · '+x.total+'/'+m]}),[['var(--lime)','80%+'],['var(--white)','60–79%'],['var(--orange)','Under 60%']])}${stat('Open actions',open.length,`${open.filter(t=>t.due<day(0)).length} overdue · one dot per task`,open.map(t=>[t.due<day(0)?'var(--red)':t.due===day(0)?'var(--orange)':'var(--white)',t.title]),[['var(--red)','Overdue'],['var(--orange)','Today'],['var(--white)','Upcoming']])}</div>
+ <div class="grid">${card('s5','Selection pipeline',pipePills(),'<button class="ghost" data-act="go" data-v="applications">View applications →</button>')}${card('s7','Cohort milestones',timeline())}</div>
+ <div class="grid">${card('s7','Needs attention',at.slice(0,8).map(r=>`<div class="row"><div><b><i class="dot" style="background:${r[2]}"></i>${r[0]}</b><small>${r[1]}</small></div><button class="btn dim sm" ${r[3]}>${r[4]}</button></div>`).join('')||`<div class="empty">${db.apps.length?'All clear.':'Start here: add a programme, then a cohort, then your first application.'}</div>`,tag(at.length+' open','orange'))}${card('s5','Next actions',open.slice(0,5).map(t=>`<div class="row"><div><b>${esc(t.title)}</b><small>${esc(t.owner)}</small></div>${dueTag(t)}</div>`).join('')||'<div class="empty">Nothing pending.</div>')}</div>`},
 applications(){const sec=[...new Set(db.apps.map(a=>a.sector))].sort();
  const l=db.apps.filter(a=>(a.name+' '+a.founder).toLowerCase().includes(F.q.toLowerCase())&&(!F.stage||a.stage===F.stage)&&(!F.sector||a.sector===F.sector)&&(!F.track||a.track===F.track));
  return head('Applications','From first screening to final decision.','<button class="ghost" data-act="addtrack">＋ Add track</button> <button class="btn" data-act="addapp">＋ Add application</button>')+
@@ -237,10 +305,10 @@ jury(){const r=rd(F.round)||db.rounds[0],max=maxOf(r);
  `<div class="tools">${db.rounds.map(x=>`<button class="btn sm ${x===r?'':'dim'}" data-act="pickround" data-v="${esc(x.name)}">${esc(x.name)}</button>`).join('')}<button class="ghost" data-act="editround" data-v="${esc(r.name)}">Edit or upload criteria</button>${trackSelect()}</div>`+
  table(['Startup','Track','Scorecards','Average','',''],l.map(([a,s])=>`<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.track)}</td><td>${s.length}</td><td><b>${s.length?avg(s)+'/'+max:'—'}</b></td><td><div class="meter"><i style="width:${(avg(s)||0)/max*100}%"></i></div></td><td><button class="btn dim sm" data-act="open" data-id="${a.id}">Open</button></td></tr>`))},
 cohort(){return head('Ventures & cohort','Progress, mentors and follow-ups for selected startups.')+table(['Startup','Status','Stage','Milestones','Mentor','Last update',''],db.startups.map(s=>{const a=app(s.app),h=health(s);return `<tr><td><b>${esc(a.name)}</b><br><small>${esc(a.sector)}</small></td><td>${tag(h[0],h[2])}</td><td>${s.stage}</td><td>${s.milestones}/5<div class="meter"><i style="width:${s.milestones*20}%"></i></div></td><td>${s.mentor?esc(mentor(s.mentor).name):`<button class="btn dim sm" data-act="match" data-id="${s.app}">Find mentor</button>`}</td><td>${fmt(s.updated)}<br><small>${ago(s.updated)} days ago</small></td><td><button class="btn dim sm" data-act="progress" data-id="${s.app}">Update</button></td></tr>`}))},
-mentors(){const s=startup(F.match)||db.startups[0];let left='<div class="empty">No startups in the cohort yet.</div>';
+mentors(){const s=startup(F.match)||db.startups[0];let left='<div class="empty">No ventures in the cohort yet. Select an application to start matching mentors.</div>';
  if(s){const low=x=>x.toLowerCase(),m=db.mentors.map(m=>{const sec=low(m.sectors+' '+m.expertise).includes(low(app(s.app).sector)),need=s.need.split(',').map(x=>low(x.trim())).filter(Boolean).some(n=>low(m.needs).includes(n)),stg=low(m.stage).includes(low(s.stage)),cur=s.mentor===m.id,free=m.slots-load(m.id);return{m,sec,need,stg,cur,free,score:Math.max(0,(sec?40:0)+(need?40:0)+(stg?20:0)-(free<=0&&!cur?30:0))}}).sort((a,b)=>b.score-a.score);
   left=`<div class="tools"><select data-f="match" aria-label="Startup">${db.startups.map(x=>`<option value="${x.app}" ${x===s?'selected':''}>${esc(app(x.app).name)} · ${esc(app(x.app).sector)}</option>`).join('')}</select></div><small>Needs: ${esc(s.need)} · Stage: ${s.stage}</small>`+m.slice(0,4).map(x=>`<div class="row"><div><b>${esc(x.m.name)} <span class="tag ${x.score>=80?'lime':''}">${x.score}/100</span></b><small>${x.sec?'✓':'✕'} Sector · ${x.need?'✓':'✕'} Needs · ${x.stg?'✓':'✕'} Stage · ${Math.max(0,x.free)} slot(s) free</small></div><button class="btn sm" data-act="assign" data-id="${x.m.id}" data-v="${s.app}" ${x.cur||x.free<=0?'disabled':''}>${x.cur?'Assigned ✓':x.free<=0?'Full':'Assign'}</button></div>`).join('')+'<p class="mute">Score: sector 40, needs 40, stage 20, minus 30 if full. A guide only; your team decides.</p>'}
- return head('Mentor matching','Fit by sector, need, stage and capacity.','<button class="btn" data-act="addmentor">＋ Add mentor</button>')+`<div class="grid">${card('s7','Match a startup',left)}${card('s5','Capacity',db.mentors.map(m=>`<div class="row"><div style="flex:1"><b>${esc(m.name)}</b><small>${esc(m.expertise)}</small><div class="meter"><i style="width:${m.slots?Math.min(100,load(m.id)/m.slots*100):100}%;background:${load(m.id)>=m.slots?'var(--orange)':'var(--lime)'}"></i></div></div><small>${load(m.id)}/${m.slots}</small></div>`).join(''))}</div>`},
+ return head('Mentor matching','Fit by sector, need, stage and capacity.','<button class="btn" data-act="addmentor">＋ Add mentor</button>')+`<div class="grid">${card('s7','Match a startup',left)}${card('s5','Capacity',db.mentors.map(m=>`<div class="row"><div style="flex:1"><b>${esc(m.name)}</b><small>${esc(m.expertise)}</small><div class="meter"><i style="width:${m.slots?Math.min(100,load(m.id)/m.slots*100):100}%;background:${load(m.id)>=m.slots?'var(--orange)':'var(--lime)'}"></i></div></div><small>${load(m.id)}/${m.slots}</small></div>`).join('')||'<div class="empty">No mentors yet. Add a mentor to start matching.</div>')}</div>`},
 tasks(){const l=db.tasks.slice().sort((a,b)=>(a.status==='Completed')-(b.status==='Completed')||a.due.localeCompare(b.due));
  return head('Tasks','Track owners, priorities and follow-ups. Completed items sit at the bottom.','<button class="btn" data-act="addtask">＋ Add task</button>')+table(['Task','Owner','Due','Status'],l.map(t=>`<tr><td><b>${esc(t.title)}</b></td><td>${esc(t.owner)}</td><td>${dueTag(t)}</td><td><select data-status="${t.id}" aria-label="Status">${opts(TS,t.status)}</select></td></tr>`))},
 documents(){return head('Documents','A shared register of templates and links.','<button class="btn" data-act="adddoc">＋ Add document</button>')+table(['Document','Category','Owner','Link',''],db.docs.map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${tag(d.category,'')}</td><td>${esc(d.owner)}</td><td>${/^https?:\/\//i.test(d.url)?`<a style="color:var(--link)" href="${esc(d.url)}" target="_blank" rel="noopener">Open ↗</a>`:'<span class="mute">No link</span>'}</td><td><button class="btn dim sm" data-act="deldoc" data-id="${d.id}">Remove</button></td></tr>`))},
@@ -272,20 +340,21 @@ reports(){const R={summary:'Cohort summary',pipeline:'Startup pipeline',scorecar
 'mentor-sessions'(){const l=db.sessions.filter(t=>t.mentor===db.mentors[0]?.id);return head('Mentoring sessions','Review your venture sessions and follow-up commitments.')+table(['Venture','Topic','Date','Status'],l.map(t=>`<tr><td><b>${esc(app(t.app)?.name||'Venture')}</b></td><td>${esc(t.topic)}</td><td>${fmt(t.date)}</td><td>${tag(t.status)}</td></tr>`))},
 'mentor-profile'(){const m=db.mentors[0];return head('Mentor profile','Your expertise and availability in this demo.')+card('','Mentor profile',m?`<h2>${esc(m.name)}</h2><p class="mute">${esc(m.expertise)}</p><p style="margin-top:10px">Capacity: ${load(m.id)} / ${m.slots} assignments</p>`:'<div class="empty">Profile unavailable.</div>')}
 };
-function table(h,rows){return `<section class="card" style="margin-bottom:16px"><div class="tablewrap"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')||`<tr><td colspan="${h.length}" class="empty">Nothing to show.</td></tr>`}</tbody></table></div></section>`}
+const EMPTY={'Startup|Track|Sector':'No applications yet. Create a programme, then add your first application.','Startup|Track|Scorecards':'No scorecards yet. Move an application into an evaluation round to begin.','Venture|Application status|Venture stage':'No ventures in the portfolio yet. Select an application to add one.','Event|Category|Owner':'No events yet. Create an event to plan programme activity.','Task|Owner|Due':'No tasks yet. Create a task to track follow-ups.','Document|Category|Owner':'No documents yet. Add a link to a template or resource.','Cohort|Programme|Dates':'No cohorts yet. Create a programme first, then add a cohort.','Application|Evaluator|Round':'No jury assignments yet.'};
+function table(h,rows){const msg=EMPTY[h.slice(0,3).join('|')]||'Nothing here yet.';return `<section class="card" style="margin-bottom:16px"><div class="tablewrap"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')||`<tr><td colspan="${h.length}" class="empty">${msg}</td></tr>`}</tbody></table></div></section>`}
 function render(){
  STAGES=['Screening',...db.rounds.map(r=>r.name),'Selected','Not selected'];
  if(entryOpen){$('#entry').hidden=false;$('#appShell').hidden=true;
  const n=STAGES.slice(0,-1).map(s=>db.apps.filter(a=>a.stage===s).length),max=Math.max(1,...n);
- $('#entry').innerHTML=`<div class="lp-hero"><div class="lp-brand"><div class="brand-mark">C/</div>Cohort OS</div>
- <div><h1>Run a startup cohort from application to mentoring</h1><p>One workspace for selection rounds, jury scoring, milestones and mentors.</p></div>
- <div class="lp-pipe">${db.apps.length?'<b>Current pipeline</b>'+STAGES.slice(0,-1).map((s,i)=>`<div><span>${esc(s)}</span><i><u style="width:${n[i]/max*100}%"></u></i><span>${n[i]}</span></div>`).join(''):''}</div></div>
- <div class="lp-pick"><h2>Choose a role to explore</h2><div class="lp-list">${Object.entries(PORTALS).map(([k,v])=>`<button class="lp-role" data-act="chooseportal" data-v="${k}"><span><b>${v.name}</b><small>${v.desc}</small></span></button>`).join('')}</div><p class="mute">Demo with made-up data. No login needed, and changes stay in this browser.</p></div>`;
+ $('#entry').innerHTML=`<div class="en"><div class="en-top"><span class="brand-mark">C/</span><span class="en-pill on">Cohort OS</span><span class="en-pill">Open-source prototype</span><span class="en-spacer"></span><button class="en-pill" data-act="entrytheme">${document.documentElement.dataset.theme==='light'?'☾ Dark':'☀ Light'}</button></div>
+<div class="en-hero"><div><h1>Run a startup cohort, from application to mentoring</h1><p>One workspace for selection rounds, jury scoring, milestones and mentors. Pick a role to explore.</p></div><section class="card en-flow"><h2>How the portals connect</h2><ol class="flow"><li><i style="background:#C5B5F5">1</i><b>Apply</b><small>Applicant portal</small></li><li><i style="background:#FFA02E">2</i><b>Evaluate</b><small>Jury portal</small></li><li><i style="background:#B5F052">3</i><b>Select and run</b><small>Programme team</small></li><li><i style="background:#FF7A6B">4</i><b>Support</b><small>Participants and mentors</small></li></ol></section></div>
+<div class="en-roles">${Object.entries(PORTALS).map(([k,v],i)=>`<button class="en-role r${i}" data-act="chooseportal" data-v="${k}"><span class="en-ico">${({team:'⌂',applicant:'▤',jury:'◇',participant:'◉',mentor:'✳'})[k]}</span><b>${v.name}</b><small>${v.desc}</small><span class="en-go">Enter →</span></button>`).join('')}</div>
+<p class="mute en-note">Demo with made-up data. No login needed, and changes stay in this browser.</p></div>`;
  return;}
  $('#entry').hidden=true;$('#appShell').hidden=false;
  const groups=portal==='team'?TEAM_NAV:PORTAL_NAV[portal];
  $('#nav').innerHTML=groups.map(([label,items])=>`<div class="nav-group"><div class="nav-label">${label[0]+label.slice(1).toLowerCase()}</div>${items.map(([k,v,ico])=>`<button class="side-link ${k===page?'on':''}" data-act="go" data-v="${k}" ${k===page?'aria-current="page"':''}><span class="nav-ico">${ico}</span>${v}</button>`).join('')}</div>`).join('');
- $('#portalName').textContent=PORTALS[portal].name;$('#reset').textContent=isEmpty()?'↻ Restore demo':'↺ Reset demo';$('#crumb').textContent=PORTALS[portal].name+' / '+(PAGE_LABELS[page]||'Dashboard');
+ $('#portalName').textContent=PORTALS[portal].name;$('#reset').textContent='↺ Reset workspace';$('#crumb').textContent=PORTALS[portal].name+' / '+(PAGE_LABELS[page]||'Dashboard');
  $('#main').innerHTML=(V[page]||V[PORTALS[portal].pages[0]])();
  document.querySelectorAll('#main table').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});$('#sidebar').classList.remove('open');
 }
@@ -306,15 +375,15 @@ const submit=t=>`<div class="full"><button class="btn">${t}</button></div>`;
 function done(m){save();close();render();toast(m)}
 function open(id){const a=app(id),s=scoresOf(id);
  modal(a.name,`<p>${tag(a.stage)} <span class="mute">${esc(a.sector)} · ${esc(a.founder)} · ${esc(a.email||'no email')}</span></p><p style="margin:12px 0">${esc(a.notes||'No notes yet.')}</p>${s.map(x=>`<div class="row"><div><b>${esc(x.juror)} · ${x.round}</b><small>${esc(x.feedback||'No written feedback')}</small></div><b>${x.total}/${x.max||100}</b></div>`).join('')||'<p class="mute">No scorecards yet.</p>'}<div class="tools" style="margin-top:14px">${db.rounds.map(r=>`<button class="btn sm" data-act="score" data-id="${id}" data-r="${esc(r.name)}">＋ ${esc(r.name)} score</button>`).join('')}<select data-track="${id}" aria-label="Track">${opts(db.tracks,a.track)}</select><select data-move="${id}" aria-label="Move to stage">${opts(STAGES,a.stage)}</select></div>`)}
-function move(id,stage){const a=app(id),s=startup(id);
- if(s&&stage!=='Selected'){if(!confirm(`Remove ${a.name} from the cohort? Its milestones and mentor will be cleared.`))return open(id);db.startups=db.startups.filter(x=>x!==s)}
- a.stage=stage;if(stage==='Selected'&&!startup(id))db.startups.push({app:a.id,cohortId:db.cohorts[0]?.id??null,stage:'Idea',need:'GTM',mentor:null,milestones:0,updated:day(0)});
+function move(id,stage,ok){const a=app(id),s=startup(id);
+ if(s&&stage!=='Selected'){if(!ok)return ask(`Remove ${esc(a.name)} from the cohort? Its milestones and mentor will be cleared.`,'Remove from cohort',()=>move(id,stage,1));db.startups=db.startups.filter(x=>x!==s)}
+ a.stage=stage;if(stage==='Selected'&&!startup(id)){const c=cohortForApp(a.id);db.startups.push({app:a.id,cohortId:c?.id??null,stage:'Idea',need:'GTM',mentor:null,milestones:0,updated:day(0)});}
  save();render();open(id);toast(`${a.name} moved to ${stage}.`)}
 function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textContent=t==='light'?'☾ Dark':'☀ Light';try{localStorage.setItem(KEY+'.theme',t)}catch(e){}}
 let saved;try{saved=localStorage.getItem(KEY+'.theme')}catch(e){}
 setTheme(saved==='dark'?'dark':'light');
 const act={
-portalhome:()=>{entryOpen=true;entryMode='selector';page='overview';$('#sidebar').classList.remove('open');close();render();window.scrollTo({top:0,behavior:'instant'});},
+portalhome:()=>{entryOpen=true;entryMode='selector';programmeScope='all';page='overview';$('#sidebar').classList.remove('open');close();render();window.scrollTo({top:0,behavior:'instant'});},
 chooseportal:d=>{portal=d.v;entryOpen=false;page=PORTALS[portal].pages[0];render();scrollTo(0,0)},
 enterportal:()=>{entryOpen=false;page=PORTALS[portal].pages[0];render();},
 backportals:()=>{entryMode='selector';render();},
@@ -340,9 +409,9 @@ pickround:d=>{F.round=d.v;render()},
 addround:()=>roundForm(),
 editround:d=>roundForm(rd(d.v)),
 addtrack:()=>modal('Add track',`<form>${field('name','Track name','required','full')}${submit('Add track')}</form>`,f=>{if(db.tracks.includes(f.name))return toast('That track already exists.');db.tracks.push(f.name);done('Track added.')}),
-addapp:()=>modal('Add application',`<form>${field('name','Startup name','required')}${field('sector','Sector','required')}${trackField()}${field('founder','Founder','required')}${field('email','Email','type="email"')}<label class="full">Screening notes<textarea name="notes" rows="3"></textarea></label>${submit('Save application')}</form>`,f=>{db.apps.push({id:nid(),programmeId:db.programmes[0]?.id??null,...f,stage:'Screening'});done('Application added to Screening.')}),
+addapp:()=>modal('Add application',`<form>${field('name','Startup name','required')}${field('sector','Sector','required')}${trackField()}${field('founder','Founder','required')}${field('email','Email','type="email"')}<label class="full">Screening notes<textarea name="notes" rows="3"></textarea></label>${submit('Save application')}</form>`,f=>{db.apps.push({id:nid(),programmeId:programmeScope==='all'?(db.programmes[0]?.id??null):+programmeScope,...f,stage:'Screening'});done('Application added to Screening.')}),
 addmentor:()=>modal('Add mentor',`<form>${field('name','Name','required')}${field('expertise','Expertise')}${field('sectors','Sectors')}${field('needs','Can support with')}${field('stage','Suitable stages')}${field('slots','Slots','type="number" min="0" value="2" required')}${submit('Save mentor')}</form>`,f=>{db.mentors.push({id:nid(),...f,slots:+f.slots});done('Mentor added.')}),
-addtask:()=>modal('Create task',`<form>${field('title','Task title','required','full')}${field('owner','Owner','required value="Programme team"')}${field('due','Due date',`type="date" required value="${day(0)}"`)}<label>Status<select name="status">${opts(TS,'Open')}</select></label>${submit('Create task')}</form>`,f=>{db.tasks.push({id:nid(),...f,type:'Task'});done('Task created.')}),
+addtask:()=>modal('Create task',`<form>${field('title','Task title','required','full')}${field('owner','Owner','required value="Programme team"')}${field('due','Due date',`type="date" required value="${day(0)}"`)}<label>Priority<select name="priority">${opts(['Low','Normal','High'],'Normal')}</select></label><label>Status<select name="status">${opts(TS,'Open')}</select></label><label class="full">Related venture<select name="app"><option value="">Programme-wide task</option>${db.apps.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></label>${submit('Create task')}</form>`,f=>{db.tasks.push({id:nid(),...f,app:f.app?+f.app:null,type:'Task',programmeId:f.app?programmeForApp(+f.app)?.id:(programmeScope==='all'?(db.programmes[0]?.id??null):+programmeScope)});done('Task created.')}),
 addevent:()=>modal('Create event',`<form>${field('title','Event title','required','full')}${field('category','Category','required value="Workshop"')}${field('owner','Owner','required value="Programme team"')}${field('date','Date',`type="date" required value="${day(7)}"`)}<label>Format<select name="format">${opts(['In person','Online','Hybrid'])}</select></label><label>Status<select name="status">${opts(['Planning','Scheduled','Completed'],'Planning')}</select></label>${field('participants','Expected participants','type="number" min="0" value="0"')}${submit('Create event')}</form>`,f=>{db.events.push({id:nid(),...f,participants:+f.participants});done('Event created.')}),
 adddoc:()=>modal('Add document',`<form>${field('name','Document name','required','full')}${field('category','Category','value="Programme"')}${field('owner','Owner','value="Programme team"')}${field('url','Share link','type="url" placeholder="https://"','full')}${submit('Save reference')}</form>`,f=>{db.docs.push({id:nid(),...f});done('Document added.')})
 };
@@ -352,6 +421,337 @@ document.addEventListener('change',e=>{const d=e.target.dataset;if(d.move)move(+
 document.addEventListener('input',e=>{if(e.target.dataset.f==='q'){F.q=e.target.value;const p=e.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(p,p)}});
 document.addEventListener('change',e=>{if(e.target.id==='critfile'&&e.target.files[0])e.target.files[0].text().then(t=>$('#mb [name=criteria]').value=t.trim())});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+/* ---- additions: in-page confirm, restore, notifications, COI, attendance, task views ---- */
+let TV='All';
+const ask=(msg,label,fn)=>modal('Please confirm',`<form><p class="full">${msg}</p>${submit(label)}</form>`,()=>{close();fn()});
+const wipe=(x,m)=>{db=fix(x);programmeScope='all';demoIdentity={applicant:db.apps[0]?.id??null,juror:'Juror A',participant:db.startups[0]?.app??null,mentor:db.mentors[0]?.id??null};page=PORTALS[portal].pages[0];F={q:'',stage:'',sector:'',type:'',match:null,report:'summary'};applicantApplicationId=1;close();save();render();scrollTo(0,0);toast(m)};
+act.reset=()=>{const e=isEmpty();ask(e?'Restore the sample data? Anything you have entered will be replaced.':'Reset the demo? All data will be cleared so you can enter your own.',e?'Restore demo':'Reset demo',()=>wipe(e?seed():emptyDB(),e?'Sample data restored.':'Demo cleared. Add your own data.'))};
+act.restore=()=>ask('Restore the original fictional dataset? Anything you have entered will be replaced.','Restore demo',()=>wipe(seed(),'Sample data restored.'));
+act.deldoc=d=>ask('Remove this document?','Remove',()=>{db.docs=db.docs.filter(x=>x.id!=d.id);done('Document removed.')});
+const _done=done;done=function(m){try{db.notifications.unshift({id:nid(),portal,text:m,at:day(0),read:false});db.notifications.length=Math.min(db.notifications.length,60)}catch(e){}_done(m)};
+const mine=()=>db.notifications.filter(n=>portal==='team'||n.portal===portal);
+act.notifs=()=>{const l=mine();modal('Notifications',(l.length?l.map(n=>`<div class="note-row ${n.read?'':'unread'}"><b>${esc(n.text)}</b><br><small class="mute">${fmt(n.at)}${portal==='team'?' · '+esc(PORTALS[n.portal]?.name||'Programme team'):''}</small></div>`).join(''):'<p class="mute">No notifications yet.</p>')+(l.some(n=>!n.read)?'<p><button class="btn" data-act="readall">Mark all as read</button></p>':''),null)};
+act.readall=()=>{mine().forEach(n=>n.read=true);save();close();render()};
+const _render=render;render=function(){_render();const b=$('#nbadge');if(b&&!entryOpen)b.textContent=mine().filter(x=>!x.read).length||'';const t=portal==='team',rs=$('#reset'),rr=$('#restore');if(rs)rs.style.display=t?'':'none';if(rr)rr.style.display=t?'':'none';const m=$('#main');if(m){if(page==='overview'||/-home$/.test(page))m.setAttribute('data-dash','1');else m.removeAttribute('data-dash')}};
+const _score=act.score;
+act.score=d=>{if(portal!=='jury')return _score(d);const a=app(d.id),J='Juror A',c=db.coi.find(x=>x.app==d.id&&x.juror===J);
+ if(c&&c.conflict)return toast('You declared a conflict for this application.');
+ if(c)return _score(d);
+ modal('Conflict-of-interest declaration · '+a.name,`<form><p class="full">Confirm you have no personal, financial or advisory link to this venture before you score it.</p><label class="full">Declaration<select name="c"><option value="none">I have no conflict of interest</option><option value="conflict">I have a conflict and should be recused</option></select></label>${submit('Confirm declaration')}</form>`,f=>{const x=f.c==='conflict';db.coi.push({id:nid(),app:+d.id,juror:J,conflict:x,at:day(0)});if(x)return done('Conflict recorded. This application is excluded from your scoring.');save();close();_score(d)})};
+const attCard=()=>!db.events.length||!db.startups.length?'':card('','Attendance',db.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>{const l=db.attendance[e.id]||[];return `<div><b>${esc(e.title)}</b> <small class="mute">${fmt(e.date)} · ${l.length} of ${db.startups.length} attended</small><div class="att-wrap">${db.startups.map(s=>`<button class="att-chip ${l.includes(s.app)?'on':''}" data-act="att" data-e="${e.id}" data-a="${s.app}">${esc(app(s.app)?.name||'Venture')}</button>`).join('')}</div></div>`}).join(''));
+act.att=d=>{const l=db.attendance[d.e]??=[],a=+d.a,i=l.indexOf(a);i<0?l.push(a):l.splice(i,1);save();render()};
+if(V.events){const _ev=V.events;V.events=()=>_ev()+attCard()}
+const TVF={'All':()=>true,'My tasks':t=>t.owner==='Team member','Upcoming':t=>t.status!=='Completed'&&t.due>=day(0),'Overdue':t=>t.status!=='Completed'&&t.due<day(0),'Completed':t=>t.status==='Completed'};
+if(V.tasks){const _t=V.tasks;V.tasks=()=>{const all=db.tasks;db.tasks=all.filter(TVF[TV]);let h;try{h=_t()}finally{db.tasks=all}const c=`<div class="tv">${Object.keys(TVF).map(k=>`<button class="att-chip ${k===TV?'on':''}" data-act="taskview" data-v="${k}">${k} · ${all.filter(TVF[k]).length}</button>`).join('')}</div>`;const m='<section class="card"';return h.includes(m)?h.replace(m,c+m):c+h}}
+act.taskview=d=>{TV=d.v;render()};
+act.entrytheme=()=>{act.theme();render()};
+
+/* Cohort OS workflow hardening: explicit demo identities, scoped portal records,
+   independent jury assignments, connected mentoring and event follow-ups. */
+let demoIdentity={applicant:1,juror:'Juror A',participant:5,mentor:1};
+let programmeScope='all';
+const ownApplicant=()=>app(demoIdentity.applicant);
+const ownParticipant=()=>startup(demoIdentity.participant);
+const ownMentor=()=>mentor(demoIdentity.mentor);
+const assignedToJuror=(j=demoIdentity.juror)=>{
+  db.juryAssignments??=[];
+  return db.juryAssignments.filter(x=>x.juror===j&&!x.withdrawn).map(x=>app(x.app)).filter(Boolean);
+};
+const assignedApplications=(j=demoIdentity.juror)=>{
+  db.juryAssignments??=[];
+  return db.juryAssignments.filter(x=>x.juror===j&&!x.withdrawn).map(x=>x.app);
+};
+const mentorSessions=(id=demoIdentity.mentor)=>db.sessions.filter(x=>x.mentor===id);
+const programmeForApp=id=>db.programmes.find(p=>p.id===app(id)?.programmeId);
+const cohortForApp=id=>db.cohorts.find(c=>c.programmeId===app(id)?.programmeId&&(c.status==='Active'||!c.status))||db.cohorts.find(c=>c.programmeId===app(id)?.programmeId);
+const personaOptions=()=>{
+ if(portal==='applicant')return db.apps.map(a=>({value:a.id,label:`${a.founder} · ${a.name}`}));
+ if(portal==='jury')return ['Juror A','Juror B','Juror C'].map(x=>({value:x,label:x}));
+ if(portal==='participant')return db.startups.map(x=>({value:x.app,label:`${app(x.app)?.name||'Venture'} · ${programmeForApp(x.app)?.name||'Programme'}`}));
+ if(portal==='mentor')return db.mentors.map(x=>({value:x.id,label:x.name}));
+ return [];
+};
+const personaValue=()=>portal==='applicant'?demoIdentity.applicant:portal==='jury'?demoIdentity.juror:portal==='participant'?demoIdentity.participant:demoIdentity.mentor;
+function personaControl(){const o=personaOptions();if(!o.length)return '';return `<label class="demo-persona-label">Demo identity <select id="demoPersona" aria-label="Choose fictional demo identity">${o.map(x=>`<option value="${esc(x.value)}" ${String(x.value)===String(personaValue())?'selected':''}>${esc(x.label)}</option>`).join('')}</select></label>`}
+function programmeControl(){return `<label class="demo-persona-label">Programme <select id="programmeScope" aria-label="Filter workspace by programme"><option value="all" ${programmeScope==='all'?'selected':''}>All programmes</option>${db.programmes.map(p=>`<option value="${p.id}" ${String(programmeScope)===String(p.id)?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`}
+const _renderBeforeIdentity=render;
+render=function(){
+ let restore=null;
+ if(!entryOpen&&portal==='team'&&programmeScope!=='all'){const ids=new Set(db.apps.filter(a=>a.programmeId===+programmeScope).map(a=>a.id));restore={};for(const k of ['apps','cohorts','startups','scores','sessions','events','tasks','docs']){restore[k]=db[k];db[k]=db[k].filter(x=>k==='apps'?x.programmeId===+programmeScope:k==='cohorts'?x.programmeId===+programmeScope:k==='startups'||k==='scores'||k==='sessions'?ids.has(x.app):!x.programmeId||x.programmeId===+programmeScope)}}
+ try{_renderBeforeIdentity()}finally{if(restore)Object.assign(db,restore)}
+ const top=document.querySelector('.top-actions');
+ if(top&&!entryOpen){['demoPersonaWrap','programmeScopeWrap'].forEach(id=>{$('#'+id)?.remove()});if(portal==='team'){const w=document.createElement('span');w.id='programmeScopeWrap';w.innerHTML=programmeControl();top.insertBefore(w,top.firstChild)}else{const w=document.createElement('span');w.id='demoPersonaWrap';w.innerHTML=personaControl();top.insertBefore(w,top.firstChild)}}
+};
+
+/* Remove unsafe cross-applicant fallbacks and make each external portal record-specific. */
+V['app-home']=function(){const a=ownApplicant();return head('Applicant dashboard','Explore programmes, complete your submission and follow its progress.')+`<div class="grid">${card('s7','Application status',a?`<h2>${esc(a.name)}</h2><p style="margin:12px 0">${tag(a.stage)} · ${esc(a.sector)}</p><p class="mute">Your application is being tracked in this demo workspace.</p>`:'<div class="empty">No application is linked to this demo identity. Start an application under Explore programmes.</div>')}${card('s5','Next steps',a?'<div class="row"><b>Review your profile</b><span class="tag">To do</span></div><div class="row"><b>Check application updates</b><span class="tag">Ongoing</span></div>':'<p class="mute">Start an application under Explore programmes.</p>')}</div>`};
+V['my-application']=function(){const a=ownApplicant();return head('My applications','Only the application linked to this demo identity is shown.')+table(['Application','Programme','Status','Last updated'],a?[`<tr><td><b>${esc(a.name)}</b></td><td>${esc(programmeForApp(a.id)?.name||'—')}</td><td>${tag(a.stage)}</td><td>Recently</td></tr>`]:[])};
+V['app-profile']=function(){const a=ownApplicant();return head('My profile','Applicant information linked to this demo identity.')+card('','Profile information',a?`<p><b>${esc(a.founder)}</b></p><p class="mute">${esc(a.email||'—')}</p>`:'<p class="mute">No applicant profile is linked to this demo identity.</p>')};
+V['jury-home']=function(){const ids=assignedApplications(),pending=ids.filter(id=>{const a=app(id);return a&&!roundScores(id,a.stage).some(s=>s.juror===demoIdentity.juror)});return head('Evaluation dashboard',`Your assigned work as ${esc(demoIdentity.juror)}. Independent scorecards remain private until submitted.`)+`<div class="grid">${stat('Assigned applications',ids.length,'assigned to this evaluator','var(--white)',[2,3,1])}${stat('Pending evaluations',pending.length,'awaiting your scorecard','var(--orange)',[4,2,1])}${card('s12','Evaluation process','<p class="mute">Review only assigned applications, declare conflicts of interest and submit an independent scorecard.</p><button class="btn" data-act="go" data-v="assigned">View assignments</button>')}</div>`};
+V.assigned=function(){const ids=assignedApplications();const l=ids.map(id=>app(id)).filter(Boolean).filter(a=>!db.scores.some(s=>s.app===a.id&&s.juror===demoIdentity.juror&&s.round===a.stage));return head('Assigned applications',`Applications assigned to ${esc(demoIdentity.juror)}. Other evaluators’ submissions are not visible.`)+table(['Startup','Sector','Stage','Evaluation'],l.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.sector)}</td><td>${tag(a.stage)}</td><td><button class="btn dim sm" data-act="juryreview" data-id="${a.id}">Review</button></td></tr>`))};
+V['jury-history']=function(){const l=db.scores.filter(s=>s.juror===demoIdentity.juror);return head('Submitted evaluations',`Your completed scorecards as ${esc(demoIdentity.juror)}. Other evaluators’ submissions are not visible here.`)+table(['Startup','Round','Score','Feedback'],l.map(s=>`<tr><td><b>${esc(app(s.app)?.name||'Application')}</b></td><td>${esc(s.round)}</td><td>${s.total}/${s.max||100}</td><td>${esc(s.feedback)}</td></tr>`))};
+V['jury-profile']=function(){return head('Jury profile','Fictional evaluator identity for this prototype.')+card('','Evaluator profile',`<p><b>${esc(demoIdentity.juror)}</b></p><p class="mute">Independent evaluator · Demo profile</p><p class="mute">Assignments are simulated and are not protected by production authentication.</p>`)};
+const participantRecord=()=>ownParticipant();
+V['participant-home']=function(){const s=participantRecord(),a=s&&app(s.app),events=s?db.events.filter(e=>(!e.programmeId||e.programmeId===programmeForApp(s.app)?.id)&&(!e.cohortId||e.cohortId===s.cohortId)):[];return head('Participant dashboard','Your venture, programme commitments and support activity.')+`<div class="grid">${stat('Milestones',s?`${s.milestones}/5`:'0/5','completed','var(--lime)',[2,3,1])}${stat('Upcoming events',events.filter(t=>t.date>=day(0)).length,'in your programme','var(--orange)',[2,1])}${card('s7','Your next steps',s?`<div class="row"><b>Review ${esc(a?.name||'your venture')} milestones</b><span class="tag">In progress</span></div><div class="row"><b>Review upcoming programme events</b><span class="tag">Upcoming</span></div>`:'<p class="mute">No venture is linked to this demo participant identity.</p>')}${card('s5','Programme updates','<p class="mute">Your cohort schedule, mentor support and assigned follow-ups are available here.</p>')}</div>`};
+V['my-venture']=function(){const s=participantRecord(),a=s&&app(s.app);return head('My venture','Your venture information and programme participation.')+card('','Venture profile',a?`<h2>${esc(a.name)}</h2><p class="mute">${esc(a.sector)} · ${esc(s.stage)} stage</p><p style="margin-top:12px">Support needs: ${esc(s.need)}</p><p class="mute">${esc(programmeForApp(a.id)?.name||'Programme')} · ${esc(db.cohorts.find(c=>c.id===s.cohortId)?.name||'Cohort')}</p>`:'<div class="empty">No venture profile linked to this demo identity.</div>')};
+V['my-milestones']=function(){const s=participantRecord();return head('Milestones','Track progress against your programme goals.')+card('','Progress',s?`<h2>${s.milestones} of 5 milestones completed</h2><div class="meter" style="margin:15px 0"><i style="width:${s.milestones*20}%"></i></div><p class="mute">The programme team records milestone updates in this prototype.</p>`:'<div class="empty">No milestones available for this demo identity.</div>')};
+V['my-schedule']=function(){const s=participantRecord(),l=db.events.filter(e=>!s||((!e.programmeId||e.programmeId===programmeForApp(s.app)?.id)&&(!e.cohortId||e.cohortId===s.cohortId))).slice().sort((a,b)=>a.date.localeCompare(b.date));return head('Programme schedule','Events relevant to your cohort.')+table(['Event','Date','Format','Status'],l.map(t=>`<tr><td><b>${esc(t.title)}</b></td><td>${fmt(t.date)}</td><td>${esc(t.format)}</td><td>${tag(t.status)}</td></tr>`))};
+V['my-mentors']=function(){const s=participantRecord(),m=s&&mentor(s.mentor);return head('My mentors','View mentor connections for your venture.')+card('','Mentor assignment',m?`<h2>${esc(m.name)}</h2><p class="mute">${esc(m.expertise)}</p>`:'<div class="empty">A mentor has not been assigned to this demo venture.</div>')};
+V['my-tasks']=function(){const s=participantRecord(),l=s?db.tasks.filter(t=>t.app===s.app):[];return head('My action items','Tasks linked to your venture and programme participation.')+table(['Action item','Due','Status'],l.map(t=>`<tr><td><b>${esc(t.title)}</b></td><td>${dueTag(t)}</td><td>${tag(t.status)}</td></tr>`))};
+V.resources=function(){const s=participantRecord(),p=s&&programmeForApp(s.app);return head('Resources','Programme materials relevant to your participation.')+table(['Resource','Category','Owner'],db.docs.filter(d=>!d.programmeId||!p||d.programmeId===p.id).map(d=>`<tr><td><b>${esc(d.name)}</b></td><td>${esc(d.category)}</td><td>${esc(d.owner)}</td></tr>`))};
+V['mentor-home']=function(){const m=ownMentor(),ventures=db.startups.filter(s=>m&&s.mentor===m.id),sessions=mentorSessions(m?.id);return head('Mentor dashboard','Your venture assignments and upcoming sessions.')+`<div class="grid">${stat('Assigned ventures',ventures.length,'linked to this mentor','var(--lime)',[2,1])}${stat('Upcoming sessions',sessions.filter(t=>t.date>=day(0)&&t.status!=='Completed').length,'with your ventures','var(--orange)',[2,1])}${card('s12','Your next steps','<p class="mute">Review assigned ventures, prepare for sessions and record notes and follow-up actions.</p><button class="btn" data-act="go" data-v="mentor-sessions">View mentoring sessions</button>')}</div>`};
+V['mentor-ventures']=function(){const m=ownMentor(),l=db.startups.filter(s=>m&&s.mentor===m.id);return head('Assigned ventures','Only ventures assigned to the selected demo mentor are shown.')+table(['Venture','Sector','Stage','Support needs'],l.map(s=>{const a=app(s.app);return `<tr><td><b>${esc(a?.name||'Venture')}</b></td><td>${esc(a?.sector||'—')}</td><td>${esc(s.stage)}</td><td>${esc(s.need)}</td></tr>`}))};
+V['mentor-sessions']=function(){const m=ownMentor(),l=mentorSessions(m?.id).slice().sort((a,b)=>a.date.localeCompare(b.date));return head('Mentoring sessions','Record session outcomes and create connected follow-up tasks.','<button class="btn" data-act="addsession">＋ Schedule session</button>')+table(['Venture','Topic','Date','Status',''],l.map(t=>`<tr><td><b>${esc(app(t.app)?.name||'Venture')}</b></td><td>${esc(t.topic)}</td><td>${fmt(t.date)}</td><td>${tag(t.status)}</td><td><button class="btn dim sm" data-act="sessionnotes" data-id="${t.id}">Open notes</button></td></tr>`))};
+V['mentor-profile']=function(){const m=ownMentor();return head('Mentor profile','Fictional mentor identity and capacity for this prototype.')+card('','Mentor profile',m?`<h2>${esc(m.name)}</h2><p class="mute">${esc(m.expertise)}</p><p style="margin-top:10px">Capacity: ${load(m.id)} / ${m.slots} assignments</p>`:'<div class="empty">Profile unavailable.</div>')};
+
+/* Team-side jury assignment management. */
+const _teamJuryView=V.jury;
+V.jury=function(){const base=_teamJuryView();const rows=(db.juryAssignments||[]).filter(x=>db.apps.some(a=>a.id===x.app)).map(x=>`<tr><td>${esc(app(x.app)?.name||'Application')}</td><td>${esc(x.juror)}</td><td>${esc(x.round||'—')}</td><td>${x.withdrawn?'Withdrawn':'Active'}</td><td><button class="btn dim sm" data-act="revokejury" data-id="${x.id}">Revoke</button></td></tr>`);return base+card('','Jury assignments',`<div class="tools"><button class="btn" data-act="addjuryassignment">＋ Assign evaluator</button></div>${table(['Application','Evaluator','Round','Status',''],rows)}`)};
+act.addjuryassignment=()=>{const candidates=db.apps.filter(a=>['Semi-final','Final'].includes(a.stage));if(!candidates.length)return toast('Move an application into an evaluation round first.');modal('Assign evaluator',`<form><label class="full">Application<select name="app">${candidates.map(a=>`<option value="${a.id}">${esc(a.name)} · ${esc(a.stage)}</option>`).join('')}</select></label><label class="full">Evaluator<select name="juror">${opts(['Juror A','Juror B','Juror C'])}</select></label>${submit('Create assignment')}</form>`,f=>{db.juryAssignments??=[];if(db.juryAssignments.some(x=>x.app===+f.app&&x.juror===f.juror&&!x.withdrawn))return toast('This evaluator is already assigned to that application.');db.juryAssignments.push({id:nid(),app:+f.app,juror:f.juror,round:app(+f.app)?.stage,withdrawn:false});done('Jury assignment created.')})};
+act.revokejury=d=>{const x=db.juryAssignments.find(a=>a.id==d.id);if(!x)return;x.withdrawn=true;done('Jury assignment revoked.')};
+/* Explicit assignments: do not infer jury access from application stage. */
+db.juryAssignments??=[];
+if(!db.juryAssignments.length&&db.apps.length){db.apps.filter(a=>['Semi-final','Final'].includes(a.stage)).forEach((a,i)=>db.juryAssignments.push({id:nid(),app:a.id,juror:['Juror A','Juror B','Juror C'][i%3],round:a.stage,withdrawn:false}));}
+db.coi??=[];
+const _choosePortal=act.chooseportal;
+act.chooseportal=d=>{demoIdentity={applicant:db.apps[0]?.id??null,juror:'Juror A',participant:db.startups[0]?.app??null,mentor:db.mentors[0]?.id??null};_choosePortal(d)};
+const _apply=act.apply;
+act.apply=d=>{if(portal!=='applicant')return toast('Applications can only be submitted from the applicant portal.');_apply(d)};
+act.score=d=>{
+ if(portal!=='jury'){const a=app(d.id),r=rd(d.r)||rd(a?.stage)||db.rounds[0];if(!a||!r)return toast('Application or evaluation round unavailable.');return openScorecard(a,r,'Programme team')}
+ const a=app(+d.id),j=demoIdentity.juror,r=rd(d.r)||rd(a?.stage)||db.rounds[0];
+ if(!a||!r||!assignedApplications(j).includes(a.id))return toast('This application is not assigned to the selected evaluator.');
+ if(db.coi.some(x=>x.app===a.id&&x.juror===j&&x.conflict))return toast('You declared a conflict for this application.');
+ if(db.scores.some(x=>x.app===a.id&&x.juror===j&&x.round===r.name))return toast('You have already submitted a scorecard for this round.');
+ const declaration=db.coi.find(x=>x.app===a.id&&x.juror===j);
+ const begin=()=>openScorecard(a,r,j);
+ if(declaration&&!declaration.conflict)return begin();
+ modal('Conflict-of-interest declaration · '+a.name,`<form><p class="full">Confirm whether you have a personal, financial or advisory link to this venture before scoring it.</p><label class="full">Declaration<select name="c"><option value="none">I have no conflict of interest</option><option value="conflict">I have a conflict and should be recused</option></select></label>${submit('Confirm declaration')}</form>`,f=>{const conflict=f.c==='conflict';db.coi.push({id:nid(),app:a.id,juror:j,conflict,at:day(0)});if(conflict)return done('Conflict recorded. This application is excluded from your scoring.');save();close();begin()});
+};
+function openScorecard(a,r,j){modal(`${r.name} scorecard · ${a.name}`,`<form>${field('juror','Evaluator',`required value="${esc(j)}" readonly`,'full')}${r.criteria.map((c,i)=>field('c'+i,esc(c[0])+` (0–${c[1]})`,`type="number" min="0" max="${c[1]}" required`)).join('')}<label class="full">Written feedback<textarea name="feedback" rows="3"></textarea></label>${submit('Submit scorecard')}</form>`,f=>{if(db.scores.some(x=>x.app===a.id&&x.juror===j&&x.round===r.name))return toast('A scorecard for this round is already submitted.');const c=r.criteria.map((_,i)=>+f['c'+i]);db.scores.push({app:a.id,juror:j,round:r.name,c,total:c.reduce((x,y)=>x+y,0),max:maxOf(r),crit:r.criteria,feedback:f.feedback});done('Independent scorecard recorded.')})}
+const _juryreviewBefore=act.juryreview;
+act.juryreview=d=>{if(portal==='jury'&&!assignedApplications().includes(+d.id))return toast('This application is not assigned to the selected evaluator.');_juryreviewBefore(d)};
+/* Keep selected application identity private to the applicant demo persona. */
+const _applySubmit=act.apply;
+act.apply=d=>modal('Start application',`<form>${field('name','Venture name','required')}${field('founder','Founder name','required')}${field('sector','Sector','required')}${trackField()}${field('email','Email','type="email" required')}${submit('Submit application')}</form>`,f=>{const id=nid();db.apps.push({id,programmeId:+d.id,name:f.name,founder:f.founder,sector:f.sector,track:f.track,email:f.email,stage:'Screening',notes:'Submitted through applicant demo portal.'});demoIdentity.applicant=id;applicantApplicationId=id;page='my-application';done('Application submitted in this demo.')});
+act.assign=d=>{const s=startup(+d.v),m=mentor(d.id);if(!s||!m)return toast('Select a valid venture and mentor.');if(s.mentor===m.id)return toast('This mentor is already assigned.');if(load(m.id)>=m.slots)return toast('This mentor has no remaining capacity.');if(s.mentor){const old=mentor(s.mentor);return ask(`${esc(app(s.app)?.name||'This venture')} is already assigned to ${esc(old?.name||'another mentor')}. Replace that assignment?`,'Replace mentor',()=>{s.mentor=m.id;done(`${m.name} assigned to ${app(s.app)?.name||'venture'}.`)})}s.mentor=m.id;done(`${m.name} assigned to ${app(s.app)?.name||'venture'}.`)};
+act.addsession=()=>{const m=ownMentor();if(!m)return toast('No mentor identity is available.');const ventures=db.startups.filter(s=>s.mentor===m.id);if(!ventures.length)return toast('No ventures are assigned to this mentor yet.');modal('Schedule mentoring session',`<form><label class="full">Venture<select name="app">${ventures.map(s=>`<option value="${s.app}">${esc(app(s.app)?.name||'Venture')}</option>`).join('')}</select></label>${field('topic','Session topic','required','full')}${field('date','Session date',`type="date" required value="${day(7)}"`)}<label>Status<select name="status">${opts(['Scheduled','Completed','Cancelled'],'Scheduled')}</select></label>${submit('Schedule session')}</form>`,f=>{db.sessions.push({id:nid(),mentor:m.id,app:+f.app,programmeId:programmeForApp(+f.app)?.id,topic:f.topic,date:f.date,status:f.status,notes:'',recommendations:'',outcome:'',followupTaskId:null});done('Mentoring session scheduled.')})};
+act.sessionnotes=d=>{const t=db.sessions.find(x=>x.id==d.id);if(!t||portal==='mentor'&&t.mentor!==demoIdentity.mentor)return toast('This session is not available to the selected mentor.');modal('Session notes · '+(app(t.app)?.name||'Venture'),`<form><label class="full">Discussion notes<textarea name="notes" rows="4">${esc(t.notes||'')}</textarea></label><label class="full">Recommendations<textarea name="recommendations" rows="3">${esc(t.recommendations||'')}</textarea></label><label class="full">Outcome<textarea name="outcome" rows="2">${esc(t.outcome||'')}</textarea></label><label class="full">Session status<select name="status">${opts(['Scheduled','Completed','Cancelled'],t.status)}</select></label><label class="full">Follow-up task title<input name="followup" value="${esc(t.followupTitle||'')}"></label>${submit('Save session')}</form>`,f=>{Object.assign(t,{notes:f.notes,recommendations:f.recommendations,outcome:f.outcome,status:f.status,followupTitle:f.followup});if(f.followup){let task=db.tasks.find(x=>x.id===t.followupTaskId);if(!task){task={id:nid(),title:f.followup,owner:'Programme team',due:day(7),status:'Open',type:'Task',app:t.app,programmeId:programmeForApp(t.app)?.id,sessionId:t.id};db.tasks.push(task);t.followupTaskId=task.id}else task.title=f.followup;}done(f.followup?'Session saved and follow-up task linked.':'Session notes saved.')})};
+act.eventdetail=d=>{const e=db.events.find(x=>x.id==d.id);if(!e)return;modal(e.title,`<p>${esc(e.category)} · ${fmt(e.date)} · ${esc(e.format)}</p><p class="mute">${esc(e.description||'No event description added.')}</p><p><b>Speaker / facilitator:</b> ${esc(e.speaker||'To be confirmed')}</p><p><b>Registrations:</b> ${(e.registrations||[]).length} · <b>Attendance:</b> ${(db.attendance[e.id]||[]).length}</p><p class="mute">Registered ventures: ${((e.registrations||[]).map(id=>app(id)?.name).filter(Boolean).map(esc).join(', ')||'None yet')}</p><div class="tools"><button class="btn sm" data-act="editevent" data-id="${e.id}">Edit event</button><button class="btn sm" data-act="eventfeedback" data-id="${e.id}">Feedback & follow-up</button></div>`)};
+act.editevent=d=>{const e=db.events.find(x=>x.id==d.id);if(!e)return;modal('Edit event · '+e.title,`<form>${field('title','Event title',`required value="${esc(e.title)}"`,'full')}${field('category','Category',`required value="${esc(e.category)}"`)}${field('owner','Owner',`required value="${esc(e.owner)}"`)}${field('date','Date',`type="date" required value="${e.date}"`)}<label>Format<select name="format">${opts(['In person','Online','Hybrid'],e.format)}</select></label><label>Status<select name="status">${opts(['Planning','Scheduled','Completed','Cancelled'],e.status)}</select></label>${field('speaker','Speaker / facilitator',`value="${esc(e.speaker||'')}"`)}${field('participants','Expected participants',`type="number" min="0" value="${e.participants||0}"`)}${field('description','Event description',`value="${esc(e.description||'')}"`,'full')}${submit('Save event')}</form>`,f=>{Object.assign(e,{...f,participants:+f.participants});done('Event details updated.')})};
+act.eventfeedback=d=>{const e=db.events.find(x=>x.id==d.id);if(!e)return;modal('Event outcomes · '+e.title,`<form><label class="full">Feedback / outcomes<textarea name="feedback" rows="4">${esc(e.feedback||'')}</textarea></label><label class="full">Follow-up task<input name="followup" value="${esc(e.followupTitle||'')}"></label>${submit('Save outcomes')}</form>`,f=>{e.feedback=f.feedback;e.followupTitle=f.followup;if(f.followup){let t=db.tasks.find(x=>x.id===e.followupTaskId);if(!t){t={id:nid(),title:f.followup,owner:'Programme team',due:day(7),status:'Open',type:'Task',programmeId:e.programmeId,eventId:e.id};db.tasks.push(t);e.followupTaskId=t.id}else t.title=f.followup;}done(f.followup?'Event outcomes saved and follow-up task linked.':'Event outcomes saved.')})};
+const _eventsView=V.events;
+V.events=function(){const l=db.events.slice().sort((a,b)=>a.date.localeCompare(b.date));return head('Events','Plan programme sessions, workshops and key dates.','<button class="btn" data-act="addevent">＋ Create event</button>')+`<div class="portal-banner">Events have their own planning and attendance lifecycle. Follow-up work is tracked separately in Tasks.</div>`+table(['Event','Category','Owner','Date','Format','Status',''],l.map(e=>`<tr><td><b>${esc(e.title)}</b><br><small>${esc(e.speaker||'Speaker to be confirmed')}</small></td><td>${esc(e.category)}</td><td>${esc(e.owner)}</td><td>${fmt(e.date)}</td><td>${esc(e.format)}</td><td>${tag(e.status,e.status==='Completed'?'lime':'')}</td><td><button class="btn dim sm" data-act="eventdetail" data-id="${e.id}">Manage</button></td></tr>`))+attCard()};
+const _addevent=act.addevent;
+act.addevent=()=>modal('Create event',`<form>${field('title','Event title','required','full')}${field('category','Category','required value="Workshop"')}${field('owner','Owner','required value="Programme team"')}${field('date','Date',`type="date" required value="${day(7)}"`)}<label>Format<select name="format">${opts(['In person','Online','Hybrid'],'In person')}</select></label><label>Status<select name="status">${opts(['Planning','Scheduled','Completed'],'Planning')}</select></label>${field('speaker','Speaker / facilitator','placeholder="Fictional speaker"')}${field('participants','Expected participants','type="number" min="0" value="0"')}${field('description','Event description','','full')}${submit('Create event')}</form>`,f=>{db.events.push({id:nid(),...f,participants:+f.participants,programmeId:programmeScope==='all'?(db.programmes[0]?.id??null):+programmeScope,registrations:[],feedback:'',followupTaskId:null});done('Event created.')});
+/* Store identity selection only in this browser's demo state. */
+document.addEventListener('change',e=>{if(e.target.id==='programmeScope'){programmeScope=e.target.value;render();return}if(e.target.id!=='demoPersona')return;const v=e.target.value;if(portal==='applicant')demoIdentity.applicant=+v;else if(portal==='jury')demoIdentity.juror=v;else if(portal==='participant')demoIdentity.participant=+v;else if(portal==='mentor')demoIdentity.mentor=+v;render();});
+/* Event participation is separate from attendance; only the selected participant can register. */
+const _participantSchedule=V['my-schedule'];
+V['my-schedule']=function(){const s=participantRecord(),l=db.events.filter(e=>!s||((!e.programmeId||e.programmeId===programmeForApp(s.app)?.id)&&(!e.cohortId||e.cohortId===s.cohortId))).slice().sort((a,b)=>a.date.localeCompare(b.date));return head('Programme schedule','Events relevant to your cohort.')+table(['Event','Date','Format','Status','Registration'],l.map(e=>{e.registrations??=[];const registered=e.registrations.includes(s?.app);return `<tr><td><b>${esc(e.title)}</b></td><td>${fmt(e.date)}</td><td>${esc(e.format)}</td><td>${tag(e.status)}</td><td>${s?`<button class="btn dim sm" data-act="eventregister" data-id="${e.id}">${registered?'Registered ✓':'Register'}</button>`:'—'}</td></tr>`}))};
+act.eventregister=d=>{const e=db.events.find(x=>x.id==d.id),s=participantRecord();if(!e||!s)return; e.registrations??=[];const i=e.registrations.indexOf(s.app);i<0?e.registrations.push(s.app):e.registrations.splice(i,1);save();render();toast(i<0?'You are registered for this event.':'Your event registration was cancelled.')};
+
+/* Stable demo reset/restore: clear state and re-render without a forced page reload. */
+function replaceDemoData(nextData, message){
+  try{
+    db=fix(nextData);
+    db.activityLog=[];
+    db.notifications=[];
+    db.coi=[];
+    db.attendance={};
+    db.juryAssignments??=[];
+    programmeScope='all';
+    demoIdentity={applicant:db.apps[0]?.id??null,juror:'Juror A',participant:db.startups[0]?.app??null,mentor:db.mentors[0]?.id??null};
+    applicantApplicationId=db.apps[0]?.id??null;
+    F={q:'',stage:'',sector:'',type:'',match:null,report:'summary'};
+    TV='All';
+    page=PORTALS[portal]?.pages?.[0]||'overview';
+    entryOpen=false;
+    entryMode='workspace';
+    localStorage.setItem(KEY,JSON.stringify(db));
+    close();
+    render();
+    window.scrollTo({top:0,behavior:'instant'});
+    toast(message);
+  }catch(error){
+    console.error('Cohort OS data reset failed:',error);
+    close();
+    toast('Could not save the reset. Check that browser storage is enabled, then refresh and try again.');
+  }
+}
+/* Reset always means a genuinely blank, usable workspace. Restoring sample data is a separate action. */
+act.reset=()=>{
+  if(!window.confirm('Clear this workspace? All programmes, applications, ventures, mentors, events, sessions, tasks, documents and activity will be removed. You will be left with a blank workspace to enter your own data.')) return;
+  try{
+    const blank=emptyDB();
+    blank.notifications=[];
+    blank.coi=[];
+    blank.attendance={};
+    blank.juryAssignments=[];
+    blank.activityLog=[];
+    db=fix(blank);
+    db.notifications=[];
+    db.coi=[];
+    db.attendance={};
+    db.juryAssignments=[];
+    db.activityLog=[];
+    programmeScope='all';
+    demoIdentity={applicant:null,juror:'Juror A',participant:null,mentor:null};
+    applicantApplicationId=null;
+    portal='team';
+    page='overview';
+    entryOpen=false;
+    entryMode='workspace';
+    F={q:'',stage:'',sector:'',type:'',match:null,report:'summary'};
+    TV='All';
+    localStorage.removeItem(KEY);
+    localStorage.setItem(KEY,JSON.stringify(db));
+    close();
+    render();
+    window.scrollTo(0,0);
+    toast('Workspace cleared. You can now add your own programme and records.');
+  }catch(error){
+    console.error('Cohort OS full reset failed:',error);
+    toast('Reset could not be saved in this browser. Check browser storage permissions and try again.');
+  }
+};
+act.restore=()=>{
+  if(!window.confirm('Restore the original fictional sample data? This will replace the current workspace.')) return;
+  replaceDemoData(seed(),'Sample data restored.');
+};
+
+/* Final UX pass: simplify team navigation and connect venture/programme records. */
+TEAM_NAV.splice(0,TEAM_NAV.length,
+ ['WORKSPACE',[['overview','Overview','⌂'],['programmes-admin','Programmes','▦']]],
+ ['SELECTION',[['applications','Applications & selection','▤'],['jury','Jury evaluations','◇']]],
+ ['PORTFOLIO',[['cohort','Venture portfolio','◉'],['mentors','Mentor matching','✳']]],
+ ['OPERATIONS',[['events','Events','▦'],['tasks','Tasks','✓']]],
+ ['INSIGHTS',[['reports','Insights & reports','▥']]]
+);
+PORTALS.team.pages=['overview','programmes-admin','cohorts-admin','applications','jury','cohort','mentors','events','tasks','documents','reports'];
+PAGE_LABELS['cohort']='Venture portfolio';
+PAGE_LABELS['programmes-admin']='Programmes & timeline';
+// Keep the document register available inside programme operations, without giving it equal navigation weight.
+const _programmeViewFinal=V['programmes-admin'];
+V['programmes-admin']=function(){
+ const base=_programmeViewFinal();
+ const extra=`<div class="grid">${card('s12','Programme timeline','<p class="mute">Open a programme to see its application window, selection period, cohort dates and completion milestone.</p>'+`<div class="tools"><button class="btn dim sm" data-act="go" data-v="documents">Open document register</button></div>`)}</div>`;
+ return base+extra;
+};
+// The filter is global to the team workspace. It applies to programme-owned records in every module.
+function scopedProgramme(){return programmeScope==='all'?null:db.programmes.find(p=>p.id===+programmeScope)||null}
+function programmePhase(p){
+ const cohorts=db.cohorts.filter(c=>c.programmeId===p.id).sort((a,b)=>(a.start||'').localeCompare(b.start||''));
+ const first=cohorts[0],last=cohorts[cohorts.length-1];
+ const phases=[
+  {name:'Applications open',date:p.applicationOpen||'',note:p.applicationOpen?'Configured':'Date not configured'},
+  {name:'Applications close',date:p.applicationClose||'',note:p.applicationClose?'Configured':'Date not configured'},
+  {name:'Selection',date:p.selectionStart||'',end:p.selectionEnd||'',note:p.selectionStart?'Configured':'Date not configured'},
+  {name:'Programme begins',date:p.start||'',note:p.start?'Programme start':'Date not configured'},
+  {name:'Cohort begins',date:first?.start||'',note:first?.name||'No cohort created'},
+  {name:'Cohort completes',date:last?.end||p.end||'',note:last?.name||'Programme end'}
+ ];
+ const now=day(0);
+ return `<div class="timeline-list">${phases.map((x,i)=>`<div class="timeline-step"><span class="timeline-dot ${x.date&&x.date<now?'done':x.date===now?'current':''}"></span><div><b>${esc(x.name)}</b><small>${x.date?fmt(x.date)+(x.end?' – '+fmt(x.end):''):'Date not set'} · ${esc(x.note)}</small></div></div>`).join('')}</div>`;
+}
+const _programmeControlFinal=programmeControl;
+programmeControl=function(){return _programmeControlFinal()};
+const _programmeDirectoryFinal=V['programmes-admin'];
+V['programmes-admin']=function(){
+ const pList=db.programmes;
+ const cards=pList.map(p=>{
+  const apps=db.apps.filter(a=>a.programmeId===p.id),cohorts=db.cohorts.filter(c=>c.programmeId===p.id),ventures=db.startups.filter(s=>apps.some(a=>a.id===s.app));
+  return card('',''+esc(p.name),`<div class="programme-summary"><span>${tag(p.status||'Planning')}</span><span>${esc(p.type||'Programme')}</span></div><div class="mini-stats"><span><b>${apps.length}</b><small>Applications</small></span><span><b>${ventures.length}</b><small>Ventures</small></span><span><b>${cohorts.length}</b><small>Cohorts</small></span></div>${programmePhase(p)}<div class="tools"><button class="btn sm" data-act="scopeprogramme" data-id="${p.id}">Open workspace</button></div>`);
+ }).join('');
+ return head('Programmes','Follow each programme from applications through selection and cohort completion.','<button class="btn" data-act="addprogramme">＋ Create programme</button>')+(cards?`<div class="grid programme-grid">${cards}</div>`:'<div class="empty">No programmes yet. Create a programme to get started.</div>')+`<div class="tools"><button class="btn dim sm" data-act="go" data-v="cohorts-admin">Manage cohorts</button><button class="btn dim sm" data-act="go" data-v="documents">Document register</button></div>`;
+};
+act.scopeprogramme=d=>{programmeScope=String(d.id);page='overview';render();scrollTo(0,0)};
+// Add programme-specific application window dates. They remain optional, but are visible in the timeline.
+act.addprogramme=()=>modal('Create programme',`<form>${field('name','Programme name','required','full')}${field('type','Programme type','required')}${field('applicationOpen','Applications open',`type="date"`)}${field('applicationClose','Applications close',`type="date"`)}${field('start','Programme start',`type="date" required value="${day(0)}"`)}${field('end','Programme end',`type="date" required value="${day(90)}"`)}${submit('Create programme')}</form>`,f=>{db.programmes.push({id:nid(),name:f.name,type:f.type,status:'Active',applicationOpen:f.applicationOpen,applicationClose:f.applicationClose,start:f.start,end:f.end,cohorts:0});done('Programme created.')});
+// Clear distinction: application status belongs to the application; venture stage and milestones belong to the portfolio record.
+V.cohort=function(){
+ const l=db.startups.filter(s=>app(s.app));
+ return head('Venture portfolio','Application outcomes are separate from ongoing venture progress. Open a venture for its complete history.')+`<div class="portal-banner"><b>Application status</b> records the selection journey. <b>Venture stage and milestones</b> track progress after selection. Changing one does not silently change the other.</div>`+table(['Venture','Application status','Venture stage','Milestones','Mentor','Last update',''],l.map(s=>{const a=app(s.app),h=health(s);return `<tr><td><b>${esc(a.name)}</b><br><small>${esc(a.sector)}</small><br><button class="btn dim sm" data-act="viewventure" data-id="${s.app}">Open profile →</button></td><td>${tag(a.stage)}</td><td>${tag(s.stage,'white')}</td><td>${s.milestones}/5<div class="meter"><i style="width:${s.milestones*20}%"></i></div></td><td>${s.mentor?esc(mentor(s.mentor)?.name||'Unassigned'):`<button class="btn dim sm" data-act="match" data-id="${s.app}">Find mentor</button>`}</td><td>${fmt(s.updated)}<br><small>${ago(s.updated)} days ago</small></td><td><button class="btn dim sm" data-act="progress" data-id="${s.app}">Update</button></td></tr>`}));
+};
+// Activity history is a durable per-venture log, supplemented by linked records already present in the prototype.
+db.activityLog??=[];
+function logVenture(appId,type,detail,date=day(0)){db.activityLog??=[];db.activityLog.unshift({id:nid(),app:+appId,type,detail,date});db.activityLog=db.activityLog.slice(0,1000)}
+function ventureActivity(appId){
+ const rows=[];
+ db.activityLog.filter(x=>x.app==appId).forEach(x=>rows.push({date:x.date,type:x.type,detail:x.detail}));
+ db.sessions.filter(x=>x.app==appId).forEach(x=>rows.push({date:x.date,type:'Mentoring session',detail:`${x.topic||'Mentoring session'} · ${x.status}${x.outcome?' · '+x.outcome:''}`}));
+ db.events.filter(e=>(e.registrations||[]).includes(appId)||(db.attendance[e.id]||[]).includes(appId)).forEach(e=>rows.push({date:e.date,type:(db.attendance[e.id]||[]).includes(appId)?'Event attended':'Event registration',detail:e.title}));
+ db.tasks.filter(t=>t.app==appId).forEach(t=>rows.push({date:t.due,type:'Task',detail:`${t.title} · ${t.status}`}));
+ const s=startup(appId);if(s)rows.push({date:s.updated,type:'Venture update',detail:`${s.milestones}/5 milestones · ${s.stage} stage · Support needs: ${s.need}`});
+ return rows.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+}
+V['venture-profile']=function(){
+ const s=startup(F.venture),a=s&&app(s.app);if(!s||!a)return head('Venture profile','The selected venture is not available.')+'<div class="empty">Choose a venture from the portfolio.</div>';
+ const p=programmeForApp(a.id),c=db.cohorts.find(x=>x.id===s.cohortId),m=mentor(s.mentor),history=ventureActivity(a.id),sessions=db.sessions.filter(x=>x.app==a.id),events=db.events.filter(e=>(e.registrations||[]).includes(a.id)||(db.attendance[e.id]||[]).includes(a.id)),tasks=db.tasks.filter(t=>t.app==a.id);
+ return head(a.name,`${esc(a.sector)} · ${esc(p?.name||'Programme')} · ${esc(c?.name||'No cohort linked')}`,'<button class="btn" data-act="progress" data-id="'+a.id+'">＋ Log progress</button>')+
+ `<div class="grid">${card('s7','Venture overview',`<div class="mini-stats"><span><b>${esc(s.stage)}</b><small>Venture stage</small></span><span><b>${s.milestones}/5</b><small>Milestones complete</small></span><span><b>${esc(m?.name||'Not assigned')}</b><small>Mentor</small></span></div><p class="mute">Support needs: ${esc(s.need)}</p><p class="mute">Last updated ${fmt(s.updated)}</p>`)}${card('s5','Application & selection',`<h2>${tag(a.stage)}</h2><p>${esc(a.founder)} · ${esc(a.email||'No email recorded')}</p><p class="mute">${esc(a.notes||'No application notes.')}</p><p class="mute">This is the application outcome/status, not the venture's operating stage.</p>`)}</div>
+ <div class="grid">${card('s6','Mentoring',sessions.length?table(['Date','Topic','Status','Notes'],sessions.map(x=>`<tr><td>${fmt(x.date)}</td><td>${esc(x.topic)}</td><td>${tag(x.status)}</td><td>${esc(x.notes||'—')}</td></tr>`)):'<div class="empty">No mentoring sessions recorded.</div>')}${card('s6','Events',events.length?table(['Event','Date','Participation'],events.map(e=>`<tr><td>${esc(e.title)}</td><td>${fmt(e.date)}</td><td>${(db.attendance[e.id]||[]).includes(a.id)?tag('Attended','lime'):tag('Registered')}</td></tr>`)):'<div class="empty">No event participation recorded.</div>')}</div>
+ <div class="grid">${card('s6','Tasks & follow-ups',tasks.length?table(['Task','Due','Status','Owner'],tasks.map(t=>`<tr><td>${esc(t.title)}</td><td>${fmt(t.due)}</td><td>${tag(t.status)}</td><td>${esc(t.owner)}</td></tr>`)):'<div class="empty">No tasks linked to this venture.</div>')}${card('s6','Activity history',history.length?`<div class="activity-list">${history.map(x=>`<div class="activity-item"><small>${fmt(x.date)} · ${esc(x.type)}</small><b>${esc(x.detail)}</b></div>`).join('')}</div>`:'<div class="empty">Activity will appear here as sessions, events, milestones and tasks are recorded.</div>')}</div>`;
+};
+act.viewventure=d=>{F.venture=+d.id;page='venture-profile';render();scrollTo(0,0)};
+// Record milestone changes as activity instead of retaining only the latest number.
+act.progress=d=>{const s=startup(d.id);if(!s)return;modal('Update '+(app(s.app)?.name||'venture'),`<form>${field('m','Milestones completed (out of 5)',`type="number" min="0" max="5" required value="${s.milestones}"`)}${field('u','Update date',`type="date" required max="${day(0)}" value="${day(0)}"`)}${field('need','Current support needs',`value="${esc(s.need)}"`,'full')}<label class="full">Venture stage<select name="stage">${opts(['Idea','Early','Growth'],s.stage)}</select></label><label class="full">Progress note<textarea name="note" rows="3" placeholder="What changed since the last update?"></textarea></label>${submit('Save progress')}</form>`,f=>{const old=s.milestones;Object.assign(s,{milestones:+f.m,updated:f.u,need:f.need,stage:f.stage});logVenture(s.app,'Milestone update',`${old}/5 → ${s.milestones}/5 milestones. ${f.note||'Progress updated.'}`,f.u);done('Venture progress saved.')})};
+// Log task status changes to the linked venture's activity stream.
+const _activityChangeHandler=e=>{const id=e.target?.dataset?.status;if(!id)return;const t=db.tasks.find(x=>x.id==id);if(t&&t.app)logVenture(t.app,'Task update',`${t.title} marked ${t.status}.`,day(0));save()};
+document.addEventListener('change',_activityChangeHandler);
+// Log event registration and attendance changes.
+act.eventregister=d=>{const e=db.events.find(x=>x.id==d.id),s=participantRecord();if(!e||!s)return;e.registrations??=[];const i=e.registrations.indexOf(s.app);if(i<0){e.registrations.push(s.app);logVenture(s.app,'Event registration',e.title,e.date)}else{e.registrations.splice(i,1);logVenture(s.app,'Event registration cancelled',e.title,e.date)}save();render();toast(i<0?'You are registered for this event.':'Your event registration was cancelled.')};
+act.att=d=>{const e=db.events.find(x=>x.id==d.e);if(!e)return;const l=db.attendance[e.id]??=[],a=+d.a,i=l.indexOf(a);if(i<0)l.push(a);else l.splice(i,1);logVenture(a,'Event attendance',`${e.title}: ${i<0?'marked attended':'attendance removed'}.`);save();render()};
+// Log mentoring outcomes and keep their follow-up tasks connected.
+act.sessionnotes=d=>{const t=db.sessions.find(x=>x.id==d.id);if(!t)return;modal('Session notes · '+(app(t.app)?.name||'Venture'),`<form><label class="full">Discussion notes<textarea name="notes" rows="4">${esc(t.notes||'')}</textarea></label><label class="full">Recommendations<textarea name="recommendations" rows="3">${esc(t.recommendations||'')}</textarea></label><label class="full">Outcome<textarea name="outcome" rows="2">${esc(t.outcome||'')}</textarea></label><label class="full">Session status<select name="status">${opts(['Scheduled','Completed','Cancelled'],t.status)}</select></label><label class="full">Follow-up task title<input name="followup" value="${esc(t.followupTitle||'')}"></label>${submit('Save session')}</form>`,f=>{Object.assign(t,{notes:f.notes,recommendations:f.recommendations,outcome:f.outcome,status:f.status,followupTitle:f.followup});if(f.followup){let task=db.tasks.find(x=>x.id===t.followupTaskId);if(!task){task={id:nid(),title:f.followup,owner:'Programme team',due:day(7),status:'Open',type:'Task',app:t.app,programmeId:programmeForApp(t.app)?.id,sessionId:t.id};db.tasks.push(task);t.followupTaskId=task.id}else task.title=f.followup;}logVenture(t.app,'Mentoring session',`${t.topic} · ${t.status}${t.outcome?' · '+t.outcome:''}` ,t.date);done('Session notes and follow-up saved.')})};
+// Programme filter stays visible in all team sections; selected programme is reflected in the heading.
+const _renderWithProfile=render;
+render=function(){_renderWithProfile();if(portal==='team'&&!entryOpen){const label=$('#crumb');if(label&&programmeScope!=='all'){const p=scopedProgramme();if(p)label.textContent+=` · ${p.name}`}}};
+// Make the dashboard's action summary concrete: overdue work, upcoming events, pending evaluations and ventures needing attention.
+const _overviewConnected=V.overview;
+V.overview=function(){const base=_overviewConnected();const overdue=db.tasks.filter(t=>t.status!=='Completed'&&t.due<day(0));const upcoming=db.events.filter(e=>e.date>=day(0)&&e.status!=='Cancelled').sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);const pending=db.apps.filter(a=>rd(a.stage)&&!roundScores(a.id,a.stage).length);const stale=db.startups.filter(s=>ago(s.updated)>=STALE||!s.mentor);return base+`<div class="grid">${card('s6','Upcoming events',upcoming.length?upcoming.map(e=>`<div class="row"><div><b>${esc(e.title)}</b><small>${fmt(e.date)} · ${esc(e.format||'Format to be confirmed')}</small></div>${tag(e.status)}</div>`).join(''):'<div class="empty">No upcoming events.</div>')}${card('s6','Action summary',`<div class="mini-stats"><span><b>${overdue.length}</b><small>Overdue tasks</small></span><span><b>${pending.length}</b><small>Pending evaluations</small></span><span><b>${stale.length}</b><small>Ventures needing attention</small></span></div><p class="mute">Review these items alongside the programme activity above.</p>`)}</div>`};
+// Timeline and profile styles stay within the current visual system.
+const extraStyle=document.createElement('style');extraStyle.textContent=`
+.timeline-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.timeline-step{display:flex;gap:9px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.timeline-step small{display:block;color:var(--mute);margin-top:4px;line-height:1.4}.timeline-dot{width:9px;height:9px;border-radius:50%;background:var(--orange);margin-top:5px;flex:0 0 auto}.timeline-dot.done{background:var(--lime)}.timeline-dot.current{outline:3px solid color-mix(in srgb,var(--lime) 35%,transparent)}.programme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.programme-summary{display:flex;gap:8px;align-items:center;margin:8px 0 14px;color:var(--mute);font-size:12px}.mini-stats{display:flex;gap:22px;flex-wrap:wrap;margin:12px 0}.mini-stats span{display:flex;flex-direction:column;gap:3px}.mini-stats b{font-size:18px}.mini-stats small{color:var(--mute)}.activity-list{max-height:360px;overflow:auto}.activity-item{padding:11px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:5px}.activity-item small{color:var(--mute)}@media(max-width:760px){.timeline-list,.programme-grid{grid-template-columns:1fr}}
+`;
+document.head.appendChild(extraStyle);
+
+/* ---- Reset / Restore, dashboard and empty state (final overrides) ---- */
+function blankDB(){return {programmes:[],cohorts:[],apps:[],scores:[],mentors:[],startups:[],events:[],sessions:[],tasks:[],docs:[],notifications:[],coi:[],attendance:{},juryAssignments:[],activityLog:[],rounds:defRounds(),tracks:['Open']}}
+function confirmBox(title,msg,label,fn){modal(title,`<form><p class="full">${msg}</p><div class="full tools"><button class="btn">${label}</button><button type="button" class="btn dim" data-act="close">Cancel</button></div></form>`,()=>{close();fn()})}
+function applyData(next,msg){
+ const prev=db;
+ try{
+  db=next;
+  localStorage.setItem(KEY,JSON.stringify(db));
+  programmeScope='all';portal='team';entryOpen=false;entryMode='workspace';
+  demoIdentity={applicant:db.apps[0]?.id??null,juror:'Juror A',participant:db.startups[0]?.app??null,mentor:db.mentors[0]?.id??null};
+  applicantApplicationId=db.apps[0]?.id??null;
+  F={q:'',stage:'',sector:'',type:'',match:null,report:'summary'};TV='All';page='overview';
+  close();render();window.scrollTo(0,0);toast(msg);
+ }catch(err){
+  console.error('Cohort OS data change failed:',err);
+  db=prev;
+  try{render()}catch(e2){console.error(e2)}
+  modal('Could not complete this action','<p class="full">'+esc(err&&err.message||String(err))+'</p><p class="full mute">Nothing was changed. Check that browser storage is enabled, then try again.</p><div class="full"><button type="button" class="btn" data-act="close">Close</button></div>');
+ }
+}
+act.reset=()=>confirmBox('Reset workspace','All workspace records in this browser will be permanently cleared: programmes, cohorts, applications, scorecards, ventures, mentors, events, tasks, documents and activity. You will start from a genuinely empty workspace. Restore demo is a separate action.','Clear workspace',()=>applyData(blankDB(),'Workspace cleared. Create your first programme to begin.'));
+act.restore=()=>confirmBox('Restore demo','This replaces the current workspace with the original fictional sample data.','Restore demo data',()=>{const d=fix(seed());d.activityLog=[];d.juryAssignments=[];d.apps.filter(a=>['Semi-final','Final'].includes(a.stage)).forEach((a,i)=>d.juryAssignments.push({id:nid(),app:a.id,juror:['Juror A','Juror B','Juror C'][i%3],round:a.stage,withdrawn:false}));applyData(d,'Sample data restored.')});
+V.overview=function(){
+ const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening',at=attention(),open=byDue(),empty=isEmpty();
+ const pend=db.apps.filter(a=>rd(a.stage)&&!roundScores(a.id,a.stage).length).length,over=open.filter(t=>t.due<day(0)).length,due0=open.filter(t=>t.due===day(0)).length;
+ const sub=[over?over+' overdue':'',due0?due0+' due today':''].filter(Boolean).join(' · ')||'Tasks still to complete';
+ const stats=`<div class="grid">${stat('Applications',db.apps.length,'Applications received')}${stat('In cohort',db.startups.filter(s=>app(s.app)).length,'Selected ventures currently in the portfolio')}${stat('Pending evaluations',pend,'Applications awaiting evaluation')}${stat('Open actions',open.length,sub)}</div>`;
+ const head1=head(empty?'Welcome to Cohort OS':g+', team',empty?'Your workspace is empty and ready to use.':`${at.length} item${at.length===1?'':'s'} need attention across your programme.`,empty?'':'<button class="btn" data-act="addapp">＋ Add application</button>');
+ if(empty)return head1+'<div style="margin-bottom:14px">'+card('','Your workspace is ready','<p class="mute">Your workspace is ready. Start by creating a programme, then add cohorts, applications and the activities needed to manage it.</p><div class="tools" style="margin-top:18px"><button class="btn" data-act="addprogramme">Create your first programme</button></div>')+'</div>'+stats;
+ const upcoming=db.events.filter(e=>e.date>=day(0)&&e.status!=='Cancelled').sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4),stale=db.startups.filter(s=>ago(s.updated)>=STALE||!s.mentor);
+ return head1+stats+
+ `<div class="grid">${card('s5','Selection pipeline',pipePills(),'<button class="ghost" data-act="go" data-v="applications">View applications →</button>')}${card('s7','Cohort milestones',timeline())}</div>`+
+ `<div class="grid">${card('s7','Needs attention',at.slice(0,8).map(r=>`<div class="row"><div><b><i class="dot" style="background:${r[2]}"></i>${r[0]}</b><small>${r[1]}</small></div><button class="btn dim sm" ${r[3]}>${r[4]}</button></div>`).join('')||'<div class="empty">All clear.</div>',tag(at.length+' open','orange'))}${card('s5','Next actions',open.slice(0,5).map(t=>`<div class="row"><div><b>${esc(t.title)}</b><small>${esc(t.owner)}</small></div>${dueTag(t)}</div>`).join('')||'<div class="empty">Nothing pending.</div>')}</div>`+
+ `<div class="grid">${card('s6','Upcoming events',upcoming.length?upcoming.map(e=>`<div class="row"><div><b>${esc(e.title)}</b><small>${fmt(e.date)} · ${esc(e.format||'Format to be confirmed')}</small></div>${tag(e.status)}</div>`).join(''):'<div class="empty">No upcoming events.</div>')}${card('s6','Action summary',`<div class="mini-stats"><span><b>${over}</b><small>Overdue tasks</small></span><span><b>${pend}</b><small>Pending evaluations</small></span><span><b>${stale.length}</b><small>Ventures needing attention</small></span></div>`)}</div>`;
+};
+
 render();
 </script>
 </body>
